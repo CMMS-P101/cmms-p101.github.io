@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2a47">
+<title>Módulo de Interfaz Gráfica CMMS</title>
+<style id="pgsz">@page{size:A4;margin:14mm}</style>
+<style>
+:root{--ink:#10213a;--muted:#5b6b80;--line:#dde4ec;--bg:#eef2f6;--card:#fff;--navy:#0f2a47;--steel:#1d4e89;--steel2:#3b6fb0;--acc:#e8590c;--acc2:#fff1e8;--ok:#1f8a4c;--okbg:#e8f6ee;--warn:#b7791f;--bad:#c53030;--badbg:#fdecec;--r:14px;--sh:0 1px 2px rgba(16,33,58,.06),0 4px 14px rgba(16,33,58,.06)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--steel)}
+.top{background:linear-gradient(120deg,#0b1f36 0%,#12345a 60%,#1b4677 100%);color:#fff;padding:14px clamp(14px,3vw,28px);display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:44px;height:44px;flex:none;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18)}
+.brand h1{font-size:clamp(15px,2.2vw,19px);margin:0;font-weight:700;letter-spacing:.2px}
+.brand p{margin:2px 0 0;font-size:12.5px;opacity:.8}
+.topr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eqsel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 10px;font-weight:600;font-size:13.5px;max-width:min(78vw,360px)}
+.eqsel option{color:#10213a}
+.eqbar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.eqbar .bar{flex:1;height:12px;background:#eef2f6;border-radius:6px;overflow:hidden}
+.eqbar .bar i{display:block;height:100%;background:var(--steel2);border-radius:6px}
+.eqbar .lb{width:72px;font-weight:700;font-size:13px}.eqbar .vl{width:86px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(232,89,12,.18);border:1px solid rgba(255,160,110,.45);color:#ffd9c2;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#b9c6d6;background:#f7f9fb}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:#cf4f0a}
+.btn.blue{background:var(--steel);border-color:var(--steel);color:#fff}.btn.blue:hover{background:#173f70}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--bad);border-color:#f1c4c4}.btn.danger:hover{background:var(--badbg)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 clamp(8px,2vw,20px);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;padding:13px 14px 11px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-size:14.5px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+nav.tabs button:hover{color:var(--ink)}
+main{padding:clamp(12px,2.4vw,24px);max-width:1280px;margin:0 auto}
+section.view{display:none}section.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.h2{font-size:clamp(18px,2.4vw,22px);margin:2px 0 4px;font-weight:750}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.span2{grid-column:span 2}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g3,.g2{grid-template-columns:1fr}.span2{grid-column:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);min-width:0}
+.card h3{margin:0 0 10px;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:500;color:var(--muted);font-size:12.5px}
+.kpi{position:relative;overflow:hidden}
+.kpi .lbl{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi .val{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:4px 0 2px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:15px;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi .hint{font-size:12.5px;color:var(--muted)}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--steel))}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mini:last-child{border-bottom:0}.mini b{font-variant-numeric:tabular-nums}
+.chart{width:100%;min-height:120px}.chart svg{display:block;width:100%;height:auto}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#edf2f8;color:var(--steel);font-weight:600}
+.pill.o{background:var(--acc2);color:#b4470a}.pill.g{background:var(--okbg);color:var(--ok)}.pill.r{background:var(--badbg);color:var(--bad)}
+.list .it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--acc)}
+/* planos */
+.planbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.plano-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media(max-width:980px){.plano-wrap{grid-template-columns:1fr}}
+.viewer{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;aspect-ratio:10/7;touch-action:none;cursor:grab;box-shadow:var(--sh)}
+.viewer:active{cursor:grabbing}
+.viewer svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.viewer .pt{cursor:pointer}
+.vtools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.vhelp{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.15);vertical-align:-3px;margin-right:5px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;cursor:pointer;user-select:none}
+.switch input{width:38px;height:22px;appearance:none;-webkit-appearance:none;background:#cfd8e3;border-radius:999px;position:relative;cursor:pointer;transition:.2s;margin:0}
+.switch input::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.switch input:checked{background:var(--acc)}.switch input:checked::after{left:18px}
+.pinfo .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px;margin-right:8px}
+.pinfo h4{margin:0 0 8px;font-size:17px;display:flex;align-items:center}
+.pinfo p{margin:6px 0;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal .g{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#f3f5f8}
+.gal .cap{padding:8px 10px;font-size:13px}
+.gal .cap b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* forms */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#33445c}
+label.f input,label.f select,label.f textarea{border:1px solid #cfd8e3;border-radius:10px;padding:10px 12px;background:#fff;font-weight:500;font-size:15px;min-height:44px;width:100%}
+label.f textarea{min-height:76px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid #ffd0b3;border-color:var(--acc)}
+.calcbox{background:#f4f8fd;border:1px solid #d6e3f3;border-radius:10px;padding:10px 12px;font-size:14px}
+.photo-prev{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.photo-prev img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.t th{background:#f4f7fa;text-align:left;padding:9px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 10px;border-bottom:1px solid #edf1f5;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t img.th{width:54px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid var(--line)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){
+ table.t.resp thead{display:none}
+ table.t.resp,table.t.resp tbody,table.t.resp tr,table.t.resp td{display:block;width:100%}
+ table.t.resp tr{border-bottom:1px solid var(--line);padding:8px 4px}
+ table.t.resp td{border:0;padding:4px 8px;display:flex;justify-content:space-between;gap:12px;text-align:right}
+ table.t.resp td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left;font-size:12.5px}
+ table.t.resp td.n{justify-content:space-between}
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.toolbar label.f{min-width:180px;flex:1}
+/* calculos */
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(16px,2vw,20px);background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;overflow-wrap:anywhere;line-height:1.6}
+.formula .r{color:var(--acc);font-weight:700}
+.plain{background:var(--okbg);border:1px solid #c6e9d4;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.plain b{color:var(--ok)}
+.step{display:flex;gap:12px;margin:14px 0}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+/* interfaz */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.flow .nd{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;text-align:center}
+.flow .nd b{display:block;font-size:14.5px}.flow .nd span{font-size:12.5px;color:var(--muted)}
+.flow .nd.me{background:var(--navy);color:#fff;border-color:var(--navy)}.flow .nd.me span{color:#c9d6e6}
+.flow .ar{display:grid;place-items:center;font-size:22px;color:var(--acc);font-weight:800;flex:0 0 auto}
+@media(max-width:700px){.flow{flex-direction:column}.flow .ar{transform:rotate(90deg)}}
+.drop{border:2px dashed #c3cfdd;border-radius:12px;padding:18px;text-align:center;background:#fafcfe;color:var(--muted)}
+/* modal / toast */
+.modal{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:min(860px,100%);width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .box.sm{max-width:480px}
+.modal .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.modal .mh h3{margin:0;font-size:17px}
+.modal img.big{width:100%;border-radius:10px;display:block}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:500}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#10213a;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{background:var(--bad)}#toast.ok{background:var(--ok)}
+.note{font-size:12.5px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:18px 10px 30px}
+.req td:first-child{font-weight:600}
+.tick{color:var(--ok);font-weight:800;margin-right:6px}
+/* report */
+#reporte{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">
+  <div class="logo" aria-hidden="true">
+   <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><circle cx="13" cy="17" r="8"/><circle cx="13" cy="17" r="2.6" fill="#e8590c" stroke="none"/><path d="M13 9h9v-4h4v10h-4v-2h-6" stroke-linejoin="round"/><path d="M5 27h17" stroke-linecap="round"/></svg>
+  </div>
+  <div style="min-width:0">
+   <h1>Módulo de Interfaz Gráfica · CMMS</h1>
+   <p id="hdrEq">Gestión de fallas, planos y disponibilidad</p>
+  </div>
+ </div>
+ <div class="topr">
+  <select id="eqSel" class="eqsel" aria-label="Equipo activo"></select>
+  <span class="badge" title="Los datos de ejemplo son inventados para fines académicos">● Datos simulados</span>
+  <button class="btn ghost sm" id="btnPrint">🖨 Imprimir reporte</button>
+ </div>
+</header>
+<nav class="tabs" id="tabs">
+ <button data-v="panel" class="on">Panel</button>
+ <button data-v="equipos">Equipos</button>
+ <button data-v="planos">Planos e imágenes</button>
+ <button data-v="registrar">Registrar</button>
+ <button data-v="historial">Historial</button>
+ <button data-v="calculos">Cálculos</button>
+ <button data-v="interfaz">Interfaz (Excel · SAP · CAD)</button>
+ <button data-v="acerca">Acerca</button>
+</nav>
+
+<main>
+<!-- PANEL -->
+<section class="view on" id="v-panel">
+ <div class="h2">Panel de indicadores</div>
+ <p class="sub" id="panelSub"></p>
+ <div class="grid g4" id="kpis"></div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card span2"><h3>Fallas por mes <small>avisos de avería registrados</small></h3><div class="chart" id="chMes"></div></div>
+  <div class="card"><h3>Resumen del período</h3><div id="resumen"></div></div>
+  <div class="card span2"><h3>Disponibilidad mensual <small>horas operadas ÷ (operadas + reparación)</small></h3><div class="chart" id="chDisp"></div></div>
+  <div class="card"><h3>Mapa de fallas del equipo <small><a href="#" id="goHeat">ver plano ›</a></small></h3><div id="miniHeat" style="cursor:pointer"></div><div class="legend" style="margin-top:6px" id="miniLeg"></div></div>
+  <div class="card span2"><h3>Fallas por componente (Pareto) <small>¿qué pieza falla más?</small></h3><div class="chart" id="chPareto"></div></div>
+  <div class="card"><h3>Últimas fallas</h3><div class="list" id="ultimas"></div></div>
+ </div>
+</section>
+
+<!-- EQUIPOS -->
+<section class="view" id="v-equipos">
+ <div class="h2">Equipos</div>
+ <p class="sub">Todos los equipos registrados en el módulo. Elige uno para trabajar con él, compara sus indicadores o agrega uno nuevo. El equipo activo también se cambia en el selector de la parte superior.</p>
+ <div class="card"><h3>Comparativa de equipos <small>indicadores del período registrado de cada equipo</small></h3>
+  <div class="tbl-wrap"><table class="t resp" id="eqTab"></table></div>
+  <div class="grid g2" style="margin-top:16px"><div><b style="font-size:14px">TPEF (mientras más largo, mejor)</b><div id="eqB1"></div></div><div><b style="font-size:14px">Disponibilidad</b><div id="eqB2"></div></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Agregar un equipo</h3>
+  <div class="form">
+   <label class="f">Código del equipo<input id="nTag" placeholder="Ej.: C-301"></label>
+   <label class="f">Tipo de equipo<select id="nTipo"><option value="generico">Otro equipo (piezas definidas por ti)</option><option value="bomba">Bomba centrífuga (con planos)</option><option value="ventilador">Ventilador centrífugo (con planos)</option></select></label>
+   <label class="f full">Descripción<input id="nNom" placeholder="Ej.: Compresor de aire de tornillo"></label>
+   <label class="f full" id="nPartsL">Piezas o componentes (una por línea)<textarea id="nParts" rows="5" placeholder="Motor eléctrico&#10;Elemento compresor&#10;Separador de aceite&#10;Filtro de aire&#10;Válvula de admisión"></textarea></label>
+   <label class="f">Ubicación técnica<input id="nUbi" placeholder="Ej.: PL01-AIRE-C301"></label>
+   <label class="f">Potencia<input id="nPot" placeholder="Ej.: 55 kW"></label>
+   <div class="full note">El equipo nuevo empieza sin historial: registra sus horas de operación y sus fallas en la pestaña Registrar. Si es “otro equipo”, sube sus fotos, planos escaneados o archivos DXF en la pestaña Planos.</div>
+   <div class="full"><button class="btn pri" id="nSave">Crear equipo</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLANOS -->
+<section class="view" id="v-planos">
+ <div class="h2">Planos, dibujos e imágenes</div>
+ <p class="sub">Visualización de dibujos técnicos del equipo. Toca una pieza del plano para ver su información y su historial de fallas. Puedes exportar los planos a AutoCAD (.dxf), imagen (.png) o vector (.svg), y abrir archivos .dxf externos.</p>
+ <div class="planbar" id="planbar"></div>
+ <div class="plano-wrap">
+  <div>
+   <div class="viewer" id="viewer"></div>
+   <div class="vtools">
+    <button class="btn sm" id="zIn" title="Acercar">＋</button>
+    <button class="btn sm" id="zOut" title="Alejar">－</button>
+    <button class="btn sm" id="zFit">Ajustar</button>
+    <label class="switch" id="heatSw" style="margin-left:6px"><input type="checkbox" id="heatChk"> Mapa de fallas</label>
+    <span style="flex:1"></span>
+    <button class="btn sm" id="dlDxf">⬇ DXF (AutoCAD)</button>
+    <button class="btn sm" id="dlPng">⬇ PNG</button>
+    <button class="btn sm" id="dlSvg">⬇ SVG</button>
+    <button class="btn sm" id="prPlano">🖨 Imprimir plano</button>
+   </div>
+   <div class="legend" id="heatLeg"></div>
+   <p class="vhelp">Arrastra para mover · rueda del ratón o pellizco para hacer zoom · toca una pieza para ver sus datos.</p>
+  </div>
+  <div class="card pinfo" id="pinfo"></div>
+ </div>
+ <div class="card" style="margin-top:14px" id="dxfCard" hidden>
+  <h3>Abrir un archivo DXF <small>recibo de dibujos CAD</small></h3>
+  <p class="note" style="margin-top:0">Selecciona un archivo .dxf exportado desde AutoCAD u otro programa CAD (formato ASCII). Se muestran líneas, círculos, arcos, polilíneas y textos. Los bloques y sombreados no se dibujan en este visor básico.</p>
+  <div class="toolbar"><input type="file" id="dxfIn" accept=".dxf"><button class="btn sm" id="dxfDemo">Probar con un plano exportado</button><button class="btn sm danger" id="dxfClear">Quitar DXF</button></div>
+  <div id="dxfInfo" class="note"></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Imágenes, fotografías y planos adicionales <small id="galCount"></small></h3>
+  <p class="note" style="margin-top:0">Agrega fotos del equipo, de una falla o planos escaneados (JPG, PNG, SVG). Desde el teléfono puedes usar la cámara. Las imágenes se reducen automáticamente para ahorrar memoria.</p>
+  <div class="form" style="margin-bottom:12px">
+   <label class="f">Título de la imagen<input id="imgTit" placeholder="Ej.: Placa de datos del motor"></label>
+   <label class="f">Archivo de imagen<input type="file" id="imgIn" accept="image/*"></label>
+  </div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<!-- REGISTRAR -->
+<section class="view" id="v-registrar">
+ <div class="h2">Registrar datos</div>
+ <p class="sub">Captura de fallas (avisos de avería) y de horas de operación. Funciona igual en la computadora y en el teléfono.</p>
+ <div class="grid g2">
+  <div class="card">
+   <h3><span id="fTitle">Nuevo aviso de avería</span> <small id="fId"></small></h3>
+   <div class="form">
+    <label class="f">Inicio de la parada (fecha y hora)<input type="datetime-local" id="fIni"></label>
+    <label class="f">Fin de la reparación (fecha y hora)<input type="datetime-local" id="fFin"></label>
+    <div class="full calcbox" id="fTTR">Tiempo de reparación: —</div>
+    <label class="f">Componente que falló<select id="fPart"></select></label>
+    <label class="f">Modo de falla (qué pasó)<select id="fModo"></select></label>
+    <label class="f">Causa probable<select id="fCausa"></select></label>
+    <label class="f">Técnico responsable<input id="fTec" placeholder="Nombre del técnico"></label>
+    <label class="f full">Descripción de la falla y del trabajo realizado<textarea id="fDesc" placeholder="Qué se observó y qué se hizo para repararlo"></textarea></label>
+    <label class="f full">Foto de la falla (opcional)<input type="file" id="fFoto" accept="image/*" capture="environment"></label>
+    <div class="full photo-prev" id="fFotoPrev"></div>
+    <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+     <button class="btn pri" id="fSave">Guardar aviso</button>
+     <button class="btn" id="fCancel" hidden>Cancelar edición</button>
+    </div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Registro de horas de operación <small>historial de operación (horómetro)</small></h3>
+   <div class="form">
+    <label class="f">Mes<input type="month" id="oMes"></label>
+    <label class="f">Horas operadas en el mes<input type="number" id="oHrs" min="0" step="0.1" inputmode="decimal" placeholder="Ej.: 690"></label>
+    <label class="f full">Observación<input id="oObs" placeholder="Ej.: parada programada de 2 días"></label>
+    <div class="full note" id="oHint">Un mes tiene como máximo 24 h × número de días (p. ej., 720 h en un mes de 30 días).</div>
+    <div class="full"><button class="btn blue" id="oSave">Guardar horas del mes</button></div>
+   </div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+   <h3>¿Para qué sirve cada dato?</h3>
+   <div class="mini"><span>Horas operadas</span><b>→ TPEF y disponibilidad</b></div>
+   <div class="mini"><span>Inicio y fin de cada falla</span><b>→ TPPR (tiempo de reparación)</b></div>
+   <div class="mini"><span>Componente y modo de falla</span><b>→ Pareto y mapa de fallas</b></div>
+   <div class="mini"><span>Foto</span><b>→ evidencia en el reporte</b></div>
+  </div>
+ </div>
+</section>
+
+<!-- HISTORIAL -->
+<section class="view" id="v-historial">
+ <div class="h2">Historial de fallas y de operación</div>
+ <p class="sub">Registros históricos del equipo. Puedes filtrar, ver fotos, editar o borrar.</p>
+ <div class="card">
+  <h3>Avisos de avería (fallas) <small id="hCount"></small></h3>
+  <div class="toolbar">
+   <label class="f">Filtrar por componente<select id="hPart"></select></label>
+   <label class="f">Buscar texto<input id="hQ" placeholder="sello, vibración, técnico…"></label>
+  </div>
+  <div class="tbl-wrap"><table class="t resp" id="hTab"></table></div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Registro de operación mensual <small id="oCount"></small></h3>
+  <div class="tbl-wrap"><table class="t resp" id="oTab"></table></div>
+ </div>
+</section>
+
+<!-- CALCULOS -->
+<section class="view" id="v-calculos">
+ <div class="h2">Cálculos de confiabilidad y mantenibilidad</div>
+ <p class="sub">Cada resultado se calcula automáticamente con los datos del historial. Debajo de cada fórmula está la explicación en palabras sencillas.</p>
+ <div class="grid g2" id="calcGrid"></div>
+ <div class="card" style="margin-top:14px">
+  <h3 style="display:block">Confiabilidad R(t): ¿qué probabilidad hay de que el equipo funcione sin fallar durante <span id="tLbl" style="color:var(--acc)"></span>?</h3>
+  <input type="range" id="tSl" min="0" max="2000" step="10" value="500">
+  <div class="grid g2" style="margin-top:10px;align-items:center">
+   <div class="chart" id="chRel"></div>
+   <div id="relTxt"></div>
+  </div>
+ </div>
+</section>
+
+<!-- INTERFAZ -->
+<section class="view" id="v-interfaz">
+ <div class="h2">Interfaz de intercambio de datos</div>
+ <p class="sub">Este módulo envía y recibe datos de otros sistemas: hojas de cálculo (Excel), el sistema SAP PM (estructura de avisos de avería) y programas CAD (archivos DXF).</p>
+ <div class="card">
+  <h3>Flujo de datos</h3>
+  <div class="flow">
+   <div class="nd"><b>📱 Técnico en campo</b><span>registra la falla y la foto desde el teléfono</span></div>
+   <div class="ar">→</div>
+   <div class="nd me"><b>Módulo CMMS P-101</b><span>esta aplicación: calcula TPEF, TPPR y disponibilidad</span></div>
+   <div class="ar">⇄</div>
+   <div class="nd"><b>📊 Excel (.xlsx / .csv)</b><span>hojas con fórmulas vivas</span></div>
+   <div class="ar">⇄</div>
+   <div class="nd"><b>SAP PM (ERP)</b><span>avisos M2 · IW21 · MCJB</span></div>
+  </div>
+  <div class="flow" style="margin-top:8px">
+   <div class="nd"><b>📐 AutoCAD (.dxf)</b><span>planos exportados e importados</span></div>
+   <div class="ar">⇄</div>
+   <div class="nd me"><b>Planos del módulo</b><span>vista general, corte y diagrama</span></div>
+   <div class="ar">→</div>
+   <div class="nd"><b>🖨 Reporte impreso / PDF</b><span>cálculos + planos + fotos</span></div>
+  </div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card">
+   <h3>Enviar (exportar)</h3>
+   <div class="mini"><span><b>Libro de Excel</b><br><span class="note">4 hojas: Avisos_Averia, Operacion, Indicadores (con fórmulas que se recalculan en Excel) y Resumen_equipos</span></span><button class="btn blue sm" id="xExcel">⬇ .xlsx</button></div>
+   <div class="mini"><span><b>Avisos en CSV</b><br><span class="note">texto separado por punto y coma, abre en Excel u otros sistemas</span></span><button class="btn sm" id="xCsv">⬇ .csv</button></div>
+   <div class="mini"><span><b>Respaldo completo</b><br><span class="note">todo, incluidas las fotos; sirve para pasar los datos del teléfono a la PC</span></span><button class="btn sm" id="xJson">⬇ .json</button></div>
+   <div class="mini"><span><b>Plantilla vacía de Excel</b><br><span class="note">para llenar datos fuera de la app e importarlos</span></span><button class="btn sm" id="xTpl">⬇ plantilla</button></div>
+   <div class="mini"><span><b>Planos en formato CAD</b><br><span class="note">archivos DXF que abren en AutoCAD, LibreCAD, DraftSight…</span></span><span class="acts" id="dxfBtns"></span></div>
+  </div>
+  <div class="card">
+   <h3>Recibir (importar)</h3>
+   <div class="drop">
+    <p style="margin:0 0 10px"><b>Selecciona un archivo .xlsx, .csv o .json</b></p>
+    <input type="file" id="impIn" accept=".xlsx,.csv,.json,.txt">
+    <p class="note" style="margin:10px 0 0">Se reconocen las columnas por su código SAP (QMNUM, AUSVN, AUZTV…). Antes de guardar verás un resumen y podrás elegir si agregar o reemplazar.</p>
+   </div>
+   <p class="note">Prueba rápida: exporta el Excel, cambia algo en él (por ejemplo, la hora de fin de una falla), guárdalo e impórtalo aquí. Los cálculos se actualizan solos.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Correspondencia de campos con SAP PM <small>referencial</small></h3>
+  <div class="tbl-wrap"><table class="t resp" id="mapTab"></table></div>
+  <p class="note">En SAP PM, los avisos de avería (clase M2) se crean con la transacción IW21, y el tiempo medio de reparación (MTTR) y el tiempo medio entre reparaciones (MTBR) se consultan con MCJB (equipos) o MCJC (ubicaciones técnicas), a partir de los avisos marcados con indicador de parada. Este módulo es un prototipo académico: no está conectado a un SAP real. La carga real requeriría herramientas de carga masiva o interfaces configuradas por el área de sistemas.</p>
+ </div>
+</section>
+
+<!-- ACERCA -->
+<section class="view" id="v-acerca">
+ <div class="h2">Acerca del módulo</div>
+ <p class="sub">Prototipo académico de un módulo de interfaz gráfica para un sistema computarizado de gestión de mantenimiento (CMMS).</p>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Datos del equipo y del grupo</h3>
+   <div class="form" id="eqForm"></div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="eqSave">Guardar datos</button></div>
+  </div>
+  <div class="card">
+   <h3>Cumplimiento de la asignación</h3>
+   <div class="tbl-wrap"><table class="t req" id="reqTab"></table></div>
+  </div>
+  <div class="card">
+   <h3>Guía rápida de uso</h3>
+   <ol style="margin:0;padding-left:20px;font-size:14px">
+    <li><b>Panel:</b> mira los resultados principales (TPEF, TPPR y disponibilidad) y las gráficas.</li>
+    <li><b>Equipos:</b> elige el equipo con el que quieres trabajar, compáralos o agrega uno nuevo.</li>
+    <li><b>Planos:</b> explora los dibujos del equipo; toca una pieza para ver su información. Activa el <i>mapa de fallas</i> para ver en colores qué piezas fallan más.</li>
+    <li><b>Registrar:</b> agrega una falla nueva (con foto) o las horas operadas de un mes.</li>
+    <li><b>Historial:</b> consulta, edita o borra registros.</li>
+    <li><b>Cálculos:</b> revisa las fórmulas paso a paso y la curva de confiabilidad.</li>
+    <li><b>Interfaz:</b> exporta o importa datos con Excel, SAP PM (estructura) y AutoCAD (DXF).</li>
+    <li><b>Imprimir reporte:</b> botón superior; genera un reporte con cálculos, gráficas, plano y fotos (puedes guardarlo como PDF).</li>
+   </ol>
+   <p class="note">Los datos se guardan en el navegador de cada dispositivo. Para llevarlos de un dispositivo a otro, usa “Respaldo completo” en la pestaña Interfaz.</p>
+  </div>
+  <div class="card">
+   <h3>Datos de ejemplo</h3>
+   <p style="margin-top:0;font-size:14px">Los historiales incluidos (bomba P-101 y ventilador V-201, 12 meses cada uno) son <b>simulados con fines académicos</b>. No corresponden a una empresa real.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="rstDemo">Restaurar datos de ejemplo</button>
+    <button class="btn danger" id="rstAll">Borrar los datos de este equipo</button>
+   </div>
+   <p class="note" style="margin-top:14px">Tecnología: una sola página web (HTML, CSS y JavaScript), sin servidores ni licencias de pago; funciona sin conexión a internet una vez abierta.</p>
+  </div>
+ </div>
+</section>
+</main>
+<div class="foot" id="foot"></div>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+<div id="reporte"></div>
+
+<script>
+'use strict';
+/* ====================== utilidades ====================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>(n==null||!isFinite(n))?'—':Number(n).toLocaleString('es-VE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt0=n=>fmt(n,0);
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mLbl=m=>{const[y,mm]=m.split('-');return MES[+mm-1]+'-'+y.slice(2)};
+const mLong=m=>{const[y,mm]=m.split('-');return MESL[+mm-1]+' '+y};
+const pd=n=>String(n).padStart(2,'0');
+const dt=s=>s?new Date(s):null;
+const hrs=(a,b)=>{const x=dt(a),y=dt(b);return(x&&y&&!isNaN(x)&&!isNaN(y))?(y-x)/36e5:NaN};
+const fDT=s=>{const d=dt(s);return d&&!isNaN(d)?`${pd(d.getDate())}/${pd(d.getMonth()+1)}/${d.getFullYear()} ${pd(d.getHours())}:${pd(d.getMinutes())}`:'—'};
+const fD=s=>{const d=dt(s);return d&&!isNaN(d)?`${pd(d.getDate())}/${pd(d.getMonth()+1)}/${d.getFullYear()}`:'—'};
+const monthOf=s=>s?s.slice(0,7):'';
+const daysIn=m=>{const[y,mm]=m.split('-').map(Number);return new Date(y,mm,0).getDate()};
+let toastT;function toast(msg,kind=''){const t=$('#toast');t.textContent=msg;t.className='on '+kind;clearTimeout(toastT);toastT=setTimeout(()=>t.className='',3200)}
+let DLS=null;const IN_FRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DLS=await window.claude.use('downloads')}catch(e){DLS=null}})();
+async function download(blob,name){
+ if(DLS){let n=name,data=blob;if(/\.dxf$/i.test(n)){data=zipStore([{name:n,data:new Uint8Array(await blob.arrayBuffer())}]);n=n.replace(/\.dxf$/i,'.zip')}
+  try{await DLS.save({filename:n,data});toast(/\.zip$/.test(n)&&/\.dxf$/i.test(name)?'Plano DXF guardado dentro de un .zip':'Archivo guardado','ok')}catch(e){const c=e&&e.code;toast(c==='declined'?'Descarga cancelada':'No se pudo guardar el archivo en esta vista ('+(c||'error')+').','bad')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function modal(html,cls=''){const m=$('#modal');$('#mbox').className='box '+cls;$('#mbox').innerHTML=html;m.classList.add('on');return $('#mbox')}
+function closeModal(){$('#modal').classList.remove('on');$('#mbox').innerHTML=''}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function ask(title,text,okTxt='Aceptar',danger=false){return new Promise(res=>{const b=modal(`<div class="mh"><h3>${esc(title)}</h3></div><p style="margin:0 0 16px">${text}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="aNo">Cancelar</button><button class="btn ${danger?'danger':'pri'}" id="aOk">${esc(okTxt)}</button></div>`,'sm');b.querySelector('#aNo').onclick=()=>{closeModal();res(false)};b.querySelector('#aOk').onclick=()=>{closeModal();res(true)}})}
+
+/* ====================== catálogos ====================== */
+const PARTS_BOMBA={
+ CAR:{num:1,n:'Carcasa (voluta)',tint:'#dfe6ee',f:'Encierra el impulsor y transforma la velocidad del líquido en presión. Incluye las bridas de succión y de descarga.',modos:['Fuga por la carcasa','Erosión de la voluta','Corrosión']},
+ IMP:{num:2,n:'Impulsor',tint:'#f8d9b8',f:'Pieza giratoria con álabes que empuja el líquido hacia afuera; es la que genera el caudal y la presión.',modos:['Cavitación','Desgaste por erosión','Desbalance','Obstrucción']},
+ JUN:{num:3,n:'Junta de carcasa',tint:'#475569',f:'Empaque que sella la unión entre la carcasa y la tapa posterior para que no haya fugas.',modos:['Fuga por junta','Junta deteriorada']},
+ SEL:{num:4,n:'Sello mecánico',tint:'#bfe3cc',f:'Evita que el líquido se escape por el punto donde el eje atraviesa la carcasa. Tiene una cara que gira y otra fija.',modos:['Fuga por el sello','Desgaste de caras','Daño en elastómeros']},
+ EJE:{num:5,n:'Eje',tint:'#c9d3de',f:'Barra de acero que transmite el giro del motor al impulsor.',modos:['Desgaste en zona de sello','Deflexión / eje doblado','Fractura por fatiga']},
+ SOP:{num:6,n:'Caja de rodamientos',tint:'#e6ebf1',f:'Soporta el eje y guarda el aceite que lubrica los rodamientos.',modos:['Fuga de aceite','Contaminación del lubricante']},
+ RODR:{num:7,n:'Rodamiento radial (lado bomba)',tint:'#c7d7f0',f:'Soporta las cargas radiales (perpendiculares al eje) cerca del impulsor.',modos:['Sobretemperatura','Vibración alta','Ruido anormal']},
+ RODE:{num:8,n:'Rodamiento de empuje (lado acople)',tint:'#c7d7f0',f:'Soporta las cargas axiales (el empuje a lo largo del eje) que produce el impulsor.',modos:['Vibración alta','Sobretemperatura','Ruido anormal']},
+ ACO:{num:9,n:'Acople',tint:'#f3e3a1',f:'Une el eje del motor con el eje de la bomba y absorbe pequeñas desalineaciones.',modos:['Desalineación','Rotura del elemento elástico']},
+ MOT:{num:10,n:'Motor eléctrico',tint:'#d6e2f0',f:'Convierte la energía eléctrica en el giro que mueve la bomba.',modos:['Disparo por sobrecarga','Sobrecalentamiento','Falla de aislamiento']},
+};
+const PARTS_VENT={
+ CAR:{num:1,n:'Carcasa espiral (voluta)',tint:'#dfe6ee',f:'Envolvente en forma de caracol que recoge el aire que sale del rodete y lo conduce hacia la descarga.',modos:['Desgaste por abrasión','Corrosión','Fisuras en soldaduras']},
+ ROD:{num:2,n:'Rodete (impulsor)',tint:'#f8d9b8',f:'Rueda con álabes curvados hacia atrás que, al girar, mueve el aire y le da presión.',modos:['Desbalance por acumulación de polvo','Erosión de álabes','Fisura en álabes']},
+ CON:{num:3,n:'Compuerta de entrada (damper)',tint:'#e9d5ff',f:'Persiana ubicada en la entrada que regula el caudal de aire; la mueve un actuador.',modos:['Atascamiento','Desgaste de articulaciones','Falla del actuador']},
+ EJE:{num:4,n:'Eje',tint:'#c9d3de',f:'Barra de acero que transmite el giro de la polea al rodete.',modos:['Desgaste en asientos','Deflexión / eje doblado','Fractura por fatiga']},
+ CHL:{num:5,n:'Chumacera lado ventilador',tint:'#c7d7f0',f:'Soporte con rodamiento que sostiene el eje cerca del rodete.',modos:['Sobretemperatura','Vibración alta','Falta de lubricación']},
+ CHM:{num:6,n:'Chumacera lado polea',tint:'#c7d7f0',f:'Soporte con rodamiento que sostiene el eje del lado de la transmisión.',modos:['Sobretemperatura','Vibración alta','Falta de lubricación']},
+ POL:{num:7,n:'Poleas (conducida y motriz)',tint:'#fde2c7',f:'Ruedas acanaladas donde trabajan las correas; fijan la relación de velocidades entre el motor y el ventilador.',modos:['Desgaste de canales','Desalineación de poleas']},
+ COR:{num:8,n:'Correas en V',tint:'#475569',f:'Transmiten la potencia del motor al eje del ventilador.',modos:['Deslizamiento','Rotura','Grietas o desgaste','Tensión incorrecta']},
+ MOT:{num:9,n:'Motor eléctrico',tint:'#d6e2f0',f:'Convierte la energía eléctrica en el giro que mueve el ventilador.',modos:['Disparo por sobrecarga','Sobrecalentamiento','Falla de aislamiento']},
+ BAS:{num:10,n:'Base, pedestal y aisladores',tint:'#e6ebf1',f:'Estructura que soporta el conjunto; los aisladores de resorte reducen la vibración transmitida al piso.',modos:['Aflojamiento de pernos','Aislador deteriorado','Fisura en la base']},
+};
+const TIPOS={bomba:'Bomba centrífuga',ventilador:'Ventilador centrífugo',generico:'Otro equipo'};
+const DEF_MODOS=['Falla mecánica','Falla eléctrica','Desgaste','Fuga','Vibración alta'];
+function cat(E){if(E.tipo==='ventilador')return PARTS_VENT;if(E.tipo==='generico'){const o={};(E.partes||[]).forEach((p,i)=>o[p.code]={num:i+1,n:p.n,tint:'#e6ebf1',f:p.f||'Componente definido por el usuario.',modos:p.modos&&p.modos.length?p.modos:DEF_MODOS});return o}return PARTS_BOMBA}
+const ordOf=P=>Object.keys(P).sort((a,b)=>P[a].num-P[b].num);
+let PARTS=PARTS_BOMBA,PORD=ordOf(PARTS);
+const CAUSAS=['Desgaste normal','Lubricación deficiente','Desalineación','Operación fuera de diseño','Contaminación del fluido','Ajuste o tensión incorrecta','Error de montaje','Falta de mantenimiento preventivo','Otra'];
+
+/* ====================== datos ====================== */
+const KEY='cmms_p101_v2',OLDKEY='p101_cmms_v1',GRUPO_DEF='Barreno, Quilárquez, González, Lam';
+function seedBomba(){
+ const F=(id,ini,fin,parte,modo,causa,desc,tecnico)=>({id,clase:'M2',inicio:ini,fin,parte,modo,causa,desc,tecnico,foto:null});
+ const ops=[['2025-12',702],['2026-01',690],['2026-02',610],['2026-03',712],['2026-04',668],['2026-05',695],['2026-06',650],['2026-07',715],['2026-08',688],['2026-09',672],['2026-10',681],['2026-11',667]];
+ const obs={'2025-12':'Parada programada por inspección general','2026-02':'Mes de 28 días; parada programada de 2 días','2026-06':'Parada por baja demanda de enfriamiento'};
+ return {id:'eq-p101',tipo:'bomba',
+  equipo:{tag:'P-101',nombre:'Bomba centrífuga horizontal de agua de enfriamiento',ubicacion:'PL01-SI-AE-P101',planta:'Planta de servicios industriales (ficticia)',fabricante:'Genérico (referencial)',modelo:'ANSI 3×2-10 (referencial)',potencia:'30 kW (40 HP)',velocidad:'3.560 rpm',caudal:'150 m³/h',altura:'45 m',fluido:'Agua de enfriamiento',criticidad:'Alta'},
+  fallas:[
+   F('10000001','2026-01-14T08:30','2026-01-14T15:00','SEL','Fuga por el sello','Desgaste normal','Fuga visible de agua por el sello mecánico. Se reemplazó el sello completo y se probó la bomba.','Técnico A'),
+   F('10000002','2026-02-27T13:00','2026-02-27T21:00','RODE','Vibración alta','Lubricación deficiente','Vibración de 7,1 mm/s en el soporte lado acople. Se sustituyeron los rodamientos de empuje y se cambió el aceite.','Técnico B'),
+   F('10000003','2026-04-03T07:00','2026-04-03T12:00','SEL','Daño en elastómeros','Operación fuera de diseño','Arranque con la bomba sin cebar (en seco) dañó los anillos del sello. Se cambió el sello.','Técnico A'),
+   F('10000004','2026-05-19T10:00','2026-05-19T13:30','ACO','Rotura del elemento elástico','Desalineación','Elemento elástico del acople roto. Se reemplazó y se realineó el conjunto motor-bomba.','Técnico C'),
+   F('10000005','2026-06-30T06:00','2026-06-30T18:00','IMP','Cavitación','Operación fuera de diseño','Ruido de cavitación y caída de presión de descarga; impulsor con picaduras. Se cambió el impulsor y se limpió el filtro de succión.','Técnico B'),
+   F('10000006','2026-08-08T09:00','2026-08-08T15:00','SEL','Fuga por el sello','Contaminación del fluido','Sólidos en el agua rayaron las caras del sello. Se reemplazó el sello y se recomendó revisar el filtro.','Técnico A'),
+   F('10000007','2026-09-15T14:00','2026-09-15T16:30','MOT','Disparo por sobrecarga','Operación fuera de diseño','Disparo del relé térmico por operación con la válvula de descarga totalmente abierta. Se ajustó la operación y se rearmó el motor.','Técnico C'),
+   F('10000008','2026-10-22T08:00','2026-10-22T15:00','RODR','Sobretemperatura','Lubricación deficiente','Temperatura de 85 °C en el soporte lado bomba. Se cambió el rodamiento radial y el aceite.','Técnico B'),
+   F('10000009','2026-11-18T10:00','2026-11-18T14:00','JUN','Fuga por junta','Error de montaje','Goteo en la unión carcasa-tapa. Se reemplazó la junta y se apretaron los pernos en cruz.','Técnico A'),
+  ],
+  operacion:ops.map(([mes,horas])=>({mes,horas,obs:obs[mes]||''})),
+  imagenes:[],dxf:null};
+}
+function seedVent(){
+ const F=(id,ini,fin,parte,modo,causa,desc,tecnico)=>({id,clase:'M2',inicio:ini,fin,parte,modo,causa,desc,tecnico,foto:null});
+ const ops=[['2025-12',710],['2026-01',695],['2026-02',640],['2026-03',700],['2026-04',690],['2026-05',705],['2026-06',690],['2026-07',712],['2026-08',686],['2026-09',700],['2026-10',695],['2026-11',690]];
+ const obs={'2025-12':'Limpieza programada del rodete','2026-02':'Mes de 28 días','2026-08':'Parada programada de la línea'};
+ return {id:'eq-v201',tipo:'ventilador',
+  equipo:{tag:'V-201',nombre:'Ventilador centrífugo de tiro inducido con transmisión por correas',ubicacion:'PL01-SI-VT-V201',planta:'Planta de servicios industriales (ficticia)',fabricante:'Genérico (referencial)',modelo:'Rodete de álabes curvados hacia atrás (referencial)',potencia:'22 kW (30 HP)',velocidad:'1.780 rpm motor / 1.150 rpm ventilador',caudal:'45.000 m³/h',altura:'2,5 kPa (presión estática)',fluido:'Aire con polvo (tiro inducido)',criticidad:'Media'},
+  fallas:[
+   F('10000101','2025-12-20T09:00','2025-12-20T11:00','COR','Deslizamiento','Ajuste o tensión incorrecta','Chirrido y pérdida de velocidad del ventilador. Se ajustó la tensión de las correas.','Técnico C'),
+   F('10000102','2026-01-28T07:30','2026-01-28T13:30','ROD','Desbalance por acumulación de polvo','Contaminación del fluido','Vibración de 9 mm/s por polvo adherido a los álabes. Se limpió y balanceó el rodete.','Técnico B'),
+   F('10000103','2026-03-09T14:00','2026-03-09T17:00','COR','Rotura','Desgaste normal','Rotura de una correa del juego. Se cambió el juego completo de correas.','Técnico C'),
+   F('10000104','2026-04-22T08:00','2026-04-22T17:00','CHL','Sobretemperatura','Lubricación deficiente','Chumacera lado ventilador a 92 °C. Se reemplazó el rodamiento y se ajustó el plan de engrase.','Técnico B'),
+   F('10000105','2026-05-30T10:00','2026-05-30T12:30','COR','Grietas o desgaste','Desalineación','Correas agrietadas por poleas desalineadas. Se alinearon las poleas y se cambiaron las correas.','Técnico A'),
+   F('10000106','2026-07-11T06:00','2026-07-11T10:00','CON','Atascamiento','Contaminación del fluido','Compuerta de entrada trabada por polvo. Se limpió y lubricó el mecanismo.','Técnico A'),
+   F('10000107','2026-08-25T13:00','2026-08-25T20:30','ROD','Desbalance por acumulación de polvo','Contaminación del fluido','Nuevo desbalance por polvo. Se limpió y balanceó el rodete; se recomendó revisar el filtro de mangas.','Técnico B'),
+   F('10000108','2026-09-30T09:00','2026-09-30T12:00','COR','Rotura','Desalineación','Rotura de correas. Se cambiaron y se revisó la alineación con regla.','Técnico C'),
+   F('10000109','2026-10-14T15:00','2026-10-14T20:00','MOT','Sobrecalentamiento','Operación fuera de diseño','Motor caliente por operar con la compuerta totalmente abierta. Se ajustó la apertura de la compuerta.','Técnico A'),
+   F('10000110','2026-11-06T08:00','2026-11-06T11:30','BAS','Aislador deteriorado','Desgaste normal','Aislador de resorte vencido aumentaba la vibración. Se reemplazó.','Técnico C'),
+   F('10000111','2026-11-27T07:00','2026-11-27T11:30','POL','Desgaste de canales','Desgaste normal','Canales de la polea motriz desgastados. Se cambió la polea.','Técnico A'),
+  ],
+  operacion:ops.map(([mes,horas])=>({mes,horas,obs:obs[mes]||''})),
+  imagenes:[],dxf:null};
+}
+function seedDB(){return{version:2,grupo:GRUPO_DEF,activo:0,equipos:[seedBomba(),seedVent()]}}
+let DB,S,memOnly=false;
+function norm(E){E.fallas=E.fallas||[];E.operacion=E.operacion||[];E.imagenes=E.imagenes||[];E.equipo=E.equipo||{tag:'EQ'};E.tipo=E.tipo||'bomba';E.id=E.id||('eq'+Math.random().toString(36).slice(2,8));delete E.version;if(E.equipo){delete E.equipo.grupo;delete E.equipo.integrantes}return E}
+function load(){try{const r=localStorage.getItem(KEY);if(r)DB=JSON.parse(r);else{DB=seedDB();const o=localStorage.getItem(OLDKEY);if(o){const old=JSON.parse(o);if(old&&old.fallas)DB.equipos[0]=Object.assign(seedBomba(),old,{id:'eq-p101',tipo:'bomba'})}save(true)}}catch(e){memOnly=true;DB=seedDB()}
+ DB.equipos=(DB.equipos||[]).map(norm);if(!DB.equipos.length)DB.equipos=[seedBomba()];if(DB.grupo==null)DB.grupo=GRUPO_DEF;if(!(DB.activo>=0&&DB.activo<DB.equipos.length))DB.activo=0;activate(DB.activo)}
+function activate(i){DB.activo=i;S=DB.equipos[i];PARTS=cat(S);PORD=ordOf(PARTS)}
+function save(silent){if(memOnly)return true;try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){if(!silent)toast('La memoria del navegador está llena. Exporta un respaldo y elimina algunas fotos.','bad');return false}}
+
+/* ====================== cálculos ====================== */
+function calc(E=S){
+ const P=cat(E),O=ordOf(P);
+ const fallas=E.fallas.map(f=>({...f,ttr:hrs(f.inicio,f.fin)})).filter(f=>isFinite(f.ttr)&&f.ttr>=0).sort((a,b)=>dt(a.inicio)-dt(b.inicio));
+ const N=fallas.length, sumTTR=fallas.reduce((a,f)=>a+f.ttr,0);
+ const ops=[...E.operacion].sort((a,b)=>a.mes.localeCompare(b.mes));
+ const sumOp=ops.reduce((a,o)=>a+(+o.horas||0),0);
+ const TPEF=N?sumOp/N:null, TPPR=N?sumTTR/N:null;
+ const D=(sumOp+sumTTR)>0?sumOp/(sumOp+sumTTR):null;
+ const lambda=sumOp>0?N/sumOp:null, mu=TPPR?1/TPPR:null;
+ const months=[...new Set([...ops.map(o=>o.mes),...fallas.map(f=>monthOf(f.inicio))])].filter(Boolean).sort();
+ const byMonth=months.map(m=>{const o=ops.find(x=>x.mes===m);const fs=fallas.filter(f=>monthOf(f.inicio)===m);const ttr=fs.reduce((a,f)=>a+f.ttr,0);const op=o?+o.horas:null;return{m,op,n:fs.length,ttr,D:op!=null&&(op+ttr)>0?op/(op+ttr):null}});
+ const byPart={};O.forEach(p=>byPart[p]={n:0,ttr:0,last:null});
+ fallas.forEach(f=>{const b=byPart[f.parte]||(byPart[f.parte]={n:0,ttr:0,last:null});b.n++;b.ttr+=f.ttr;b.last=f});
+ const crit=O.filter(p=>byPart[p].n>0).sort((a,b)=>byPart[b].n-byPart[a].n||byPart[b].ttr-byPart[a].ttr)[0]||null;
+ return{fallas,N,sumTTR,sumOp,TPEF,TPPR,D,lambda,mu,months,byMonth,byPart,crit,ops,
+  desde:months[0]||null,hasta:months[months.length-1]||null};
+}
+const counts=()=>{const c=calc();const o={};PORD.forEach(p=>o[p]=c.byPart[p].n);return o};
+
+/* ====================== gráficas (SVG propio) ====================== */
+function niceMax(v){if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+const cw=el=>Math.max(300,Math.round((el&&el.clientWidth)||600));
+function barChart(el,labels,vals,{color='#1d4e89',h=230,dec=0,unit=''}={}){
+ if(!labels.length){el.innerHTML='<div class="empty">Sin datos todavía</div>';return}
+ const W=cw(el),H=h,pl=34,pr=8,pt=18,pb=30,iw=W-pl-pr,ih=H-pt-pb,vmax=Math.max(...vals,1),integ=dec===0,mx=integ&&vmax<=5?Math.ceil(vmax):niceMax(vmax),nt=integ&&mx<=5?mx:4,n=labels.length,step=iw/n,bw=Math.min(46,step*.62);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" font-family="system-ui,Segoe UI,Arial" font-size="12">`;
+ for(let i=0;i<=nt;i++){const y=pt+ih-ih*i/nt;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e6ebf1"/><text x="${pl-6}" y="${y+4}" text-anchor="end" fill="#7a889b">${fmt(mx*i/nt,integ?0:1)}</text>`}
+ const every=step<38?2:1;
+ vals.forEach((v,i)=>{const x=pl+step*i+(step-bw)/2,bh=ih*v/mx,y=pt+ih-bh;
+  s+=`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(bh,0)}" rx="4" fill="${v>0?color:'#e6ebf1'}"><title>${esc(labels[i])}: ${fmt(v,dec)} ${unit}</title></rect>`;
+  if(v>0)s+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" font-weight="700" fill="#10213a">${fmt(v,dec)}</text>`;
+  if(i%every===0)s+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" fill="#5b6b80">${esc(labels[i])}</text>`});
+ el.innerHTML=s+'</svg>';
+}
+function lineChart(el,labels,vals,{color='#1f8a4c',h=230}={}){
+ const pts=vals.map((v,i)=>[i,v]).filter(p=>p[1]!=null);
+ if(!pts.length){el.innerHTML='<div class="empty">Sin datos todavía</div>';return}
+ const W=cw(el),H=h,pl=54,pr=26,pt=18,pb=30,iw=W-pl-pr,ih=H-pt-pb;
+ const mn=Math.min(...pts.map(p=>p[1]*100));let lo=Math.floor(mn-0.5);if(lo>99)lo=99;if(lo<0)lo=0;const hi=100;
+ const X=i=>pl+(labels.length===1?iw/2:iw*i/(labels.length-1)),Y=v=>pt+ih-ih*(v*100-lo)/(hi-lo);
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,Segoe UI,Arial" font-size="12">`;
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=pt+ih-ih*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e6ebf1"/><text x="${pl-6}" y="${y+4}" text-anchor="end" fill="#7a889b">${fmt(v,1)}%</text>`}
+ const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ s+=`<path d="${d} L${X(pts[pts.length-1][0])} ${pt+ih} L${X(pts[0][0])} ${pt+ih}Z" fill="${color}" opacity=".08"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const every=(iw/labels.length)<38?2:1;
+ pts.forEach(p=>{const low=p[1]<0.995;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${low?4.5:3.5}" fill="${low?'#e8590c':color}" stroke="#fff" stroke-width="1.5"><title>${esc(labels[p[0]])}: ${fmt(p[1]*100,2)} %</title></circle>`;
+  if(low)s+=`<text x="${X(p[0])}" y="${Y(p[1])+17}" text-anchor="middle" font-size="11" fill="#b4470a" font-weight="700">${fmt(p[1]*100,1)}</text>`});
+ labels.forEach((l,i)=>{if(i%every===0)s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="#5b6b80">${esc(l)}</text>`});
+ el.innerHTML=s+'</svg>';
+}
+function hbarChart(el,rows){
+ if(!rows.length){el.innerHTML='<div class="empty">Sin fallas registradas</div>';return}
+ const W=cw(el),lw=Math.min(230,W*.42),rowH=30,H=rows.length*rowH+12,mx=Math.max(...rows.map(r=>r.v)),tot=rows.reduce((a,r)=>a+r.v,0),iw=W-lw-70;
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,Segoe UI,Arial" font-size="12.5">`;
+ rows.forEach((r,i)=>{const y=6+i*rowH,bw=Math.max(2,iw*r.v/mx);
+  s+=`<text x="${lw-8}" y="${y+18}" text-anchor="end" fill="#10213a">${esc(r.l)}</text><rect x="${lw}" y="${y+5}" width="${bw}" height="18" rx="4" fill="${i===0?'#e8590c':'#3b6fb0'}"/><text x="${lw+bw+6}" y="${y+18}" fill="#10213a" font-weight="700">${r.v} <tspan font-weight="400" fill="#5b6b80">(${fmt(r.v/tot*100,0)}%)</tspan></text>`});
+ el.innerHTML=s+'</svg>';
+}
+function relChart(el,TPEF,tSel){
+ if(!TPEF){el.innerHTML='<div class="empty">Se necesita al menos una falla registrada</div>';return}
+ const W=cw(el),H=240,pl=44,pr=30,pt=14,pb=34,iw=W-pl-pr,ih=H-pt-pb,tmax=Math.max(+$('#tSl').max,1);
+ const X=t=>pl+iw*t/tmax,Y=r=>pt+ih-ih*r;
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,Segoe UI,Arial" font-size="12">`;
+ for(let i=0;i<=4;i++){const y=Y(i/4);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e6ebf1"/><text x="${pl-6}" y="${y+4}" text-anchor="end" fill="#7a889b">${i*25}%</text>`}
+ const stp=niceMax(tmax/4.5);for(let t=0;t<=tmax+1e-9;t+=stp){s+=`<text x="${X(t)}" y="${H-14}" text-anchor="middle" fill="#5b6b80">${fmt0(t)} h</text>`}
+ let d='';for(let k=0;k<=80;k++){const t=tmax*k/80;d+=(k?'L':'M')+X(t).toFixed(1)+' '+Y(Math.exp(-t/TPEF)).toFixed(1)}
+ s+=`<path d="${d}" fill="none" stroke="#1d4e89" stroke-width="2.5"/>`;
+ const rS=Math.exp(-tSel/TPEF);
+ s+=`<line x1="${X(tSel)}" x2="${X(tSel)}" y1="${Y(0)}" y2="${Y(rS)}" stroke="#e8590c" stroke-dasharray="5 4"/><line x1="${pl}" x2="${X(tSel)}" y1="${Y(rS)}" y2="${Y(rS)}" stroke="#e8590c" stroke-dasharray="5 4"/><circle cx="${X(tSel)}" cy="${Y(rS)}" r="5.5" fill="#e8590c" stroke="#fff" stroke-width="2"/>`;
+ s+=`<line x1="${X(TPEF)}" x2="${X(TPEF)}" y1="${Y(0)}" y2="${Y(1)}" stroke="#94a3b8" stroke-dasharray="2 3"/><text x="${X(TPEF)+4}" y="${pt+12}" fill="#5b6b80" font-size="11">t = TPEF</text>`;
+ s+=`<text x="${W-pr}" y="${H-1}" text-anchor="end" fill="#7a889b" font-size="11">tiempo de operación continua</text>`;
+ el.innerHTML=s+'</svg>';
+}
+
+/* ====================== motor de planos ====================== */
+const L=(x1,y1,x2,y2,o={})=>({t:'line',x1,y1,x2,y2,...o});
+const R=(x,y,w,h,o={})=>{const{w:lw,...r}=o;return{t:'rect',x,y,w,h,lw,...r}};
+const C=(cx,cy,r,o={})=>({t:'circle',cx,cy,r,...o});
+const P=(pts,o={})=>({t:'poly',pts,closed:true,...o});
+const PL=(pts,o={})=>({t:'poly',pts,closed:false,...o});
+const T=(x,y,txt,s=12,o={})=>({t:'text',x,y,txt:String(txt),s,...o});
+const withPart=(part,arr)=>arr.map(i=>({...i,part}));
+const mir=(pts,cy)=>pts.map(([x,y])=>[x,2*cy-y]);
+const INK='#1e3a5f';
+function heatColor(n){return n>=3?'#f87171':n===2?'#fdba74':n===1?'#fde68a':'#eef2f6'}
+function arrowH(x,y,dir,o={}){const k=9,w=3.6;const m={r:[[x,y],[x-k,y-w],[x-k,y+w]],l:[[x,y],[x+k,y-w],[x+k,y+w]],u:[[x,y],[x-w,y+k],[x+w,y+k]],d:[[x,y],[x-w,y-k],[x+w,y-k]]}[dir];return P(m,{fill:o.color||INK,color:o.color||INK,w:.6,...o})}
+function flowArrow(x1,y1,x2,y2){const dir=x2>x1?'r':x2<x1?'l':y2<y1?'u':'d';return[L(x1,y1,x2,y2,{color:'#2563eb',w:3,layer:'FLUJO'}),arrowH(x2,y2,dir,{color:'#2563eb',layer:'FLUJO'})]}
+function cotaH(x1,x2,y,txt){return[L(x1,y-14,x1,y+5,{w:.7,layer:'COTAS'}),L(x2,y-14,x2,y+5,{w:.7,layer:'COTAS'}),L(x1,y,x2,y,{w:.8,layer:'COTAS'}),arrowH(x1,y,'l',{layer:'COTAS'}),arrowH(x2,y,'r',{layer:'COTAS'}),T((x1+x2)/2,y-5,txt,10,{anchor:'middle',layer:'COTAS'})]}
+function balloon(n,bx,by,tx,ty){return[L(tx,ty,bx,by,{w:.8,layer:'TEXTO'}),C(tx,ty,2.2,{fill:INK,layer:'TEXTO'}),C(bx,by,11,{fill:'#fff',w:1.2,layer:'TEXTO'}),T(bx,by+4,n,11,{anchor:'middle',bold:true,layer:'TEXTO'})]}
+function hoyMes(){const d=new Date();return MES[d.getMonth()]+'. '+d.getFullYear()}
+function cajetin(titulo,num,hoja){
+ const e=S.equipo,g=(DB.grupo||'').trim()||'Grupo ________',c={layer:'CAJETIN'},gs=g.length>24?Math.max(6.2,9*24/g.length):9;
+ return[R(15,15,970,670,{w:2.2,...c}),R(595,575,390,110,{w:1.6,...c}),L(595,605,985,605,c),L(595,635,985,635,c),L(595,660,985,660,c),L(725,635,725,685,c),L(865,635,865,685,c),
+  T(790,589,'UNEFM · Maestría en Confiabilidad y Mantenimiento Industrial',10.5,{anchor:'middle',bold:true,...c}),
+  T(790,600,'U.C. Introducción a los Sistemas de Gestión de Mantenimiento (CMMS)',8.5,{anchor:'middle',...c}),
+  T(601,616,'TÍTULO',7,c),T(601,630,titulo,12.5,{bold:true,...c}),
+  T(601,645,'EQUIPO',7,c),T(601,657,e.tag,10.5,{bold:true,...c}),T(731,645,'PLANO N.°',7,c),T(731,657,num,10.5,{bold:true,...c}),T(871,645,'ESCALA',7,c),T(871,657,'S/E',10.5,{bold:true,...c}),
+  T(601,670,'DIBUJÓ',7,c),T(601,681,g.length>40?g.slice(0,39)+'…':g,gs,c),T(731,670,'FECHA',7,c),T(731,681,hoyMes(),9,c),T(871,670,'HOJA',7,c),T(871,681,hoja,10,{bold:true,...c})];
+}
+function tablaPartes(cnt){
+ const it=[],c={layer:'CAJETIN'},x=[25,55,290,350,420],y0=560,rh=11;
+ it.push(R(25,y0,395,rh*11,{w:1.2,...c}));
+ for(let i=1;i<=10;i++)it.push(L(25,y0+rh*i,420,y0+rh*i,{w:.5,...c}));
+ [55,290,350].forEach(xx=>it.push(L(xx,y0,xx,y0+rh*11,{w:.5,...c})));
+ it.push(T(40,y0+8.5,'N.°',8,{anchor:'middle',bold:true,...c}),T(60,y0+8.5,'COMPONENTE',8,{bold:true,...c}),T(320,y0+8.5,'CÓDIGO',8,{anchor:'middle',bold:true,...c}),T(385,y0+8.5,'FALLAS*',8,{anchor:'middle',bold:true,...c}));
+ PORD.forEach((p,i)=>{const y=y0+rh*(i+1)+8.5;it.push(T(40,y,PARTS[p].num,8,{anchor:'middle',...c}),T(60,y,PARTS[p].n,8,c),T(320,y,p,8,{anchor:'middle',...c}),T(385,y,cnt[p]||0,8,{anchor:'middle',bold:(cnt[p]||0)>0,...c}))});
+ const nx=432;['NOTAS:','1. Dibujo esquemático, sin escala (S/E).','2. Cotas referenciales en mm.','3. *Fallas: conteo automático del','    historial del módulo (datos simulados).','4. Elaborado con fines académicos.'].forEach((t,i)=>it.push(T(nx,570+i*13,t,i?8:8.5,{bold:!i,...c})));
+ return it;
+}
+function plano1(){
+ const cnt=counts(),it=[];const cl={layer:'EJES',dash:'center',color:'#c2410c',w:.8};
+ // bancada y fundación
+ it.push(R(90,455,800,22,{fill:'#eef1f5',w:1.4}),L(70,502,910,502,{w:1.6}));for(let x=78;x<910;x+=16)it.push(L(x,502,x-9,512,{w:.6}));
+ [110,330,560,860].forEach(x=>it.push(R(x,477,8,25,{w:.9}),R(x-6,447,20,8,{w:.9,fill:'#cfd8e3'})));
+ // carcasa
+ it.push(...withPart('CAR',[P([[180,235],[215,215],[285,215],[316,240],[316,420],[300,440],[200,440],[180,420]],{fill:'part'}),R(110,295,70,70,{fill:'part'}),R(98,280,12,100,{fill:'part'}),R(222,140,56,75,{fill:'part'}),R(206,128,88,12,{fill:'part'}),R(215,440,70,15,{fill:'part'})]));
+ [292,320,348].forEach(y=>it.push(C(104,y+2,2.4,{w:.8})));[220,250,280].forEach(x=>it.push(C(x,134,2.4,{w:.8})));
+ it.push(...withPart('IMP',[R(232,262,28,136,{fill:'part',dash:'hidden',w:1})]));
+ it.push(...withPart('JUN',[R(316,240,5,180,{fill:'part',w:.8})]));
+ it.push(...withPart('SEL',[R(321,288,24,84,{fill:'part'})]));
+ it.push(...withPart('SOP',[P([[345,300],[520,300],[530,310],[530,350],[520,360],[345,360]],{fill:'part'}),R(405,360,80,95,{fill:'part'}),C(470,343,6,{fill:'#fff'}),R(430,288,14,12,{fill:'part'})]));
+ it.push(...withPart('RODR',[R(360,305,25,50,{fill:'part',dash:'hidden',w:1})]),...withPart('RODE',[R(493,305,25,50,{fill:'part',dash:'hidden',w:1})]));
+ it.push(...withPart('EJE',[R(530,320,40,20,{fill:'part'})]));
+ it.push(...withPart('ACO',[R(570,305,22,50,{fill:'part'}),R(592,312,8,36,{fill:'part'}),R(600,305,22,50,{fill:'part'})]),R(560,290,72,80,{dash:'hidden',w:.9}));
+ it.push(...withPart('MOT',[R(622,320,12,20,{fill:'part'}),R(634,250,220,160,{fill:'part'}),R(700,222,60,28,{fill:'part'}),R(854,262,30,136,{fill:'part'}),R(650,410,40,45,{fill:'part'}),R(800,410,40,45,{fill:'part'})]));
+ for(let y=262;y<=398;y+=12)it.push(L(648,y,842,y,{w:.6,part:'MOT'}));for(let y=272;y<=388;y+=10)it.push(L(860,y,878,y,{w:.6,part:'MOT'}));
+ it.push(L(80,330,905,330,cl),L(250,105,250,455,cl));
+ it.push(...flowArrow(30,330,92,330),...flowArrow(250,122,250,62));
+ it.push(T(28,318,'SUCCIÓN',10,{bold:true,color:'#2563eb',layer:'FLUJO'}),T(262,72,'DESCARGA',10,{bold:true,color:'#2563eb',layer:'FLUJO'}));
+ it.push(...cotaH(98,884,532,'1.450 (referencial)'));
+ it.push(...balloon(PARTS.CAR.num,60,440,185,415),...balloon(PARTS.IMP.num,150,180,238,272),...balloon(PARTS.JUN.num,335,195,318,246),...balloon(PARTS.SEL.num,385,240,333,295),
+  ...balloon(PARTS.EJE.num,548,248,550,322),...balloon(PARTS.SOP.num,448,248,448,302),...balloon(PARTS.RODR.num,365,420,372,355),...balloon(PARTS.RODE.num,525,420,506,355),
+  ...balloon(PARTS.ACO.num,598,232,596,306),...balloon(PARTS.MOT.num,830,205,820,252));
+ it.push(T(500,553,'VISTA GENERAL · ELEVACIÓN LATERAL',12,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(...tablaPartes(cnt),...cajetin('Bomba centrífuga · Vista general','MCMI-'+S.equipo.tag+'-01','1 / 3'));
+ return{w:1000,h:700,items:it,id:'p1',nombre:'Plano 01 · Vista general'};
+}
+function plano2(){
+ const cnt=counts(),it=[],cy=300;const cl={layer:'EJES',dash:'center',color:'#c2410c',w:.8};
+ it.push(L(100,500,960,500,{w:1.6}));for(let x=108;x<960;x+=16)it.push(L(x,500,x-9,510,{w:.6}));
+ // carcasa (corte)
+ it.push(...withPart('CAR',[R(48,215,14,40,{fill:'hatch'}),R(48,345,14,40,{fill:'hatch'}),R(62,241,118,14,{fill:'hatch'}),R(62,345,118,14,{fill:'hatch'}),
+  P([[178,241],[190,150],[212,128],[214,62],[200,62],[200,48],[300,48],[300,62],[286,62],[288,128],[306,150],[306,450],[288,470],[212,470],[190,450],[178,359]],{fill:'hatch'}),
+  P([[180,255],[196,170],[214,146],[276,146],[294,170],[294,436],[278,456],[220,456],[198,436],[180,345]],{fill:'#ffffff',w:1}),R(228,62,44,90,{fill:'#ffffff',w:1}),
+  R(306,150,16,300,{fill:'hatch'}),R(322,240,48,18,{fill:'hatch'}),R(322,342,48,18,{fill:'hatch'}),R(370,236,10,26,{fill:'hatch'}),R(370,338,10,26,{fill:'hatch'}),R(214,470,72,30,{fill:'hatch'})]));
+ it.push(...withPart('JUN',[R(304,152,4,296,{fill:'part',w:.6})]));
+ // eje
+ it.push(...withPart('EJE',[R(255,289,385,22,{fill:'part'}),R(640,292,50,16,{fill:'part'})]));
+ // impulsor
+ const up=[[192,258],[204,200],[222,170],[282,170],[282,284],[268,284],[268,186],[230,186],[216,206],[206,258]];
+ const vane=[[216,206],[230,186],[268,186],[268,252],[238,252]];
+ it.push(...withPart('IMP',[P(up,{fill:'part'}),P(mir(up,cy),{fill:'part'}),P(vane,{fill:'#fdebd6',w:.8}),P(mir(vane,cy),{fill:'#fdebd6',w:.8}),R(262,284,36,32,{fill:'part'}),R(246,290,16,20,{fill:'part'})]));
+ // sello mecánico
+ const sello=y=>[R(326,y,20,27,{fill:'part'}),R(346,y,10,27,{fill:'#7fbf98'}),PL([[357,y+4],[360,y+22],[363,y+4],[366,y+22],[369,y+4]],{w:.9})];
+ it.push(...withPart('SEL',[...sello(262),...sello(311)]));
+ // caja de rodamientos
+ it.push(...withPart('SOP',[R(380,215,250,14,{fill:'hatch'}),R(380,371,250,14,{fill:'hatch'}),R(380,229,14,46,{fill:'hatch'}),R(380,325,14,46,{fill:'hatch'}),R(616,229,14,46,{fill:'hatch'}),R(616,325,14,46,{fill:'hatch'}),R(440,385,120,115,{fill:'part'}),
+  R(383,276,8,12,{fill:'#334155'}),R(383,312,8,12,{fill:'#334155'}),R(619,276,8,12,{fill:'#334155'}),R(619,312,8,12,{fill:'#334155'})]));
+ it.push(L(394,356,616,356,{dash:'hidden',color:'#2563eb',w:1,layer:'OCULTO'}),T(470,368,'nivel de aceite',8.5,{color:'#2563eb',layer:'TEXTO'}));
+ it.push(...withPart('RODR',[R(400,259,28,30,{fill:'part'}),C(414,274,9,{fill:'#fff'}),R(400,311,28,30,{fill:'part'}),C(414,326,9,{fill:'#fff'})]));
+ it.push(...withPart('RODE',[R(566,259,40,30,{fill:'part'}),C(576,274,8,{fill:'#fff'}),C(596,274,8,{fill:'#fff'}),R(566,311,40,30,{fill:'part'}),C(576,326,8,{fill:'#fff'}),C(596,326,8,{fill:'#fff'})]));
+ // acople
+ it.push(...withPart('ACO',[R(650,262,38,76,{fill:'part'}),R(688,270,12,60,{fill:'#5b4a14'}),R(700,262,38,76,{fill:'part'})]),R(642,240,104,120,{dash:'hidden',w:.9}));
+ // motor
+ it.push(...withPart('MOT',[R(738,292,40,16,{fill:'part'}),R(778,200,180,200,{fill:'part'}),R(800,400,40,100,{fill:'part'}),R(910,400,40,100,{fill:'part'})]));
+ for(let y=214;y<=386;y+=12)it.push(L(790,y,946,y,{w:.6,part:'MOT'}));
+ it.push(T(868,190,'MOTOR (VISTA PARCIAL)',9,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(L(35,cy,968,cy,cl));
+ it.push(...flowArrow(70,cy-18,160,cy-18),...flowArrow(250,140,250,70));
+ it.push(T(70,cy-26,'SUCCIÓN',9.5,{bold:true,color:'#2563eb',layer:'FLUJO'}),T(310,64,'DESCARGA',9.5,{bold:true,color:'#2563eb',layer:'FLUJO'}));
+ it.push(...balloon(PARTS.CAR.num,120,470,190,440),...balloon(PARTS.IMP.num,150,115,224,176),...balloon(PARTS.JUN.num,352,105,306,158),...balloon(PARTS.SEL.num,410,150,346,264),
+  ...balloon(PARTS.EJE.num,505,150,505,291),...balloon(PARTS.SOP.num,600,150,600,218),...balloon(PARTS.RODR.num,372,440,407,340),...balloon(PARTS.RODE.num,598,440,586,340),
+  ...balloon(PARTS.ACO.num,704,440,712,337),...balloon(PARTS.MOT.num,868,150,868,201));
+ it.push(T(500,540,'CORTE LONGITUDINAL A-A',12,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(...tablaPartes(cnt),...cajetin('Bomba centrífuga · Corte seccional','MCMI-'+S.equipo.tag+'-02','2 / 3'));
+ return{w:1000,h:700,items:it,id:'p2',nombre:'Plano 02 · Corte seccional'};
+}
+function plano3(){
+ const it=[],y=300,yd=230,ln={w:2.2};
+ const gate=(x,yy,tag)=>[P([[x-12,yy-9],[x,yy],[x-12,yy+9]],{w:1.2,fill:'#fff'}),P([[x+12,yy-9],[x,yy],[x+12,yy+9]],{w:1.2,fill:'#fff'}),L(x,yy,x,yy-16,{w:1}),L(x-7,yy-16,x+7,yy-16,{w:1.4}),T(x,yy+24,tag,9,{anchor:'middle',layer:'TEXTO'})];
+ const check=(x,yy,tag)=>[P([[x-12,yy-9],[x,yy],[x-12,yy+9]],{w:1.2,fill:'#fff'}),P([[x+12,yy-9],[x,yy],[x+12,yy+9]],{w:1.2,fill:INK}),T(x,yy+24,tag,9,{anchor:'middle',layer:'TEXTO'})];
+ const inst=(x,yy,a,b,lx,ly,dash)=>[L(lx,ly,x,yy+18,{w:.9,dash:dash?'hidden':undefined}),C(x,yy,18,{fill:'#fff',w:1.2}),L(x-18,yy,x+18,yy,{w:.8}),T(x,yy-4,a,9,{anchor:'middle',bold:true,layer:'TEXTO'}),T(x,yy+11,b,8.5,{anchor:'middle',layer:'TEXTO'})];
+ // tanque
+ it.push(R(50,120,140,230,{w:1.6,fill:'#f3f7fb'}),L(50,160,190,160,{dash:'hidden',color:'#2563eb',w:1}),T(120,240,'TK-101',12,{anchor:'middle',bold:true,layer:'TEXTO'}),T(120,256,'Tanque de agua',9,{anchor:'middle',layer:'TEXTO'}),T(120,268,'de enfriamiento',9,{anchor:'middle',layer:'TEXTO'}));
+ // succión
+ it.push(L(190,y,440,y,ln),...gate(240,y,'V-101'),R(318,y-8,30,16,{w:1.2,fill:'#fff'}),L(318,y+8,348,y-8,{w:.9}),T(333,y+24,'F-101',9,{anchor:'middle',layer:'TEXTO'}),...inst(395,y-60,'PI','101A',395,y),arrowH(290,y,'r'),T(196,y+40,'3"-AE-101',9,{layer:'TEXTO'}));
+ // bomba
+ it.push(...withPart('CAR',[C(480,y,40,{fill:'part',w:1.6}),L(480,y-40,540,y-40,{w:2.2}),L(540,y-40,540,yd,{w:2.2})]),P([[452,y+30],[440,y+52],[520,y+52],[508,y+30]],{w:1.2}),T(480,y+5,'P-101',11,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(L(480,y+52,480,y+104,{dash:'hidden',w:1}),...withPart('MOT',[C(480,y+130,26,{fill:'part',w:1.4})]),T(480,y+135,'M',14,{anchor:'middle',bold:true,layer:'TEXTO'}),T(515,y+150,'30 kW',9,{layer:'TEXTO'}));
+ // descarga
+ it.push(L(540,yd,860,yd,ln),...check(600,yd,'VR-101'),...gate(670,yd,'V-102'),...inst(740,yd-60,'PI','101B',740,yd),...inst(800,yd-60,'FI','101',800,yd),arrowH(720,yd,'r'),arrowH(840,yd,'r'),T(548,yd-14,'2"-AE-102',9,{layer:'TEXTO'}));
+ it.push(R(860,190,110,80,{w:1.6,fill:'#f3f7fb'}),T(915,222,'E-201',12,{anchor:'middle',bold:true,layer:'TEXTO'}),T(915,238,'Usuarios de',9,{anchor:'middle',layer:'TEXTO'}),T(915,250,'enfriamiento',9,{anchor:'middle',layer:'TEXTO'}));
+ it.push(L(915,270,915,372,{w:1.6}),L(915,372,120,372,{w:1.6}),L(120,372,120,352,{w:1.6}),arrowH(120,352,'u'),arrowH(760,372,'l'),T(770,367,'Retorno al tanque',9,{layer:'TEXTO'}));
+ // instrumentos de monitoreo (predictivo)
+ it.push(...inst(610,y+100,'VT','101',505,y+18,true),...inst(680,y+100,'TT','101',515,y+28,true));
+ it.push(R(580,440,190,52,{w:1.4,fill:'#0f2a47',color:'#0f2a47'}),T(675,462,'MÓDULO CMMS P-101',10.5,{anchor:'middle',bold:true,color:'#ffffff',layer:'TEXTO'}),T(675,478,'(esta aplicación)',9,{anchor:'middle',color:'#cbd5e1',layer:'TEXTO'}));
+ it.push(L(610,y+118,610,440,{dash:'hidden',w:1}),L(680,y+118,680,440,{dash:'hidden',w:1}));
+ it.push(R(810,440,150,52,{w:1.4,fill:'#f3f7fb'}),T(885,462,'SAP PM (ERP)',10.5,{anchor:'middle',bold:true,layer:'TEXTO'}),T(885,478,'avisos M2 · MCJB',9,{anchor:'middle',layer:'TEXTO'}),L(770,466,810,466,{w:1.2,dash:'hidden'}),arrowH(808,466,'r'),arrowH(772,466,'l'),T(790,458,'Excel',8.5,{anchor:'middle',layer:'TEXTO'}));
+ it.push(T(500,553,'DIAGRAMA DE PROCESO E INSTRUMENTACIÓN (SIMPLIFICADO)',12,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ // leyenda
+ const c={layer:'CAJETIN'},rows=[['TK-101','Tanque de agua de enfriamiento'],['V-101 / V-102','Válvulas de bloqueo (compuerta)'],['F-101','Filtro de succión tipo Y'],['VR-101','Válvula de retención'],['PI-101A / B','Indicadores de presión succión / descarga'],['FI-101','Indicador de caudal'],['VT-101','Transmisor de vibración (predictivo)'],['TT-101','Transmisor de temperatura de rodamientos'],['- - - -','Señal de datos hacia el módulo CMMS']];
+ it.push(R(25,560,560,11*10,{w:1.2,...c}),T(32,569,'LEYENDA',8.5,{bold:true,...c}));
+ rows.forEach((r,i)=>{const yy=560+11*(i+1)+8.5;it.push(L(25,560+11*(i+1),585,560+11*(i+1),{w:.5,...c}),T(32,yy,r[0],8,{bold:true,...c}),T(150,yy,r[1],8,c))});
+ it.push(L(140,571,140,670,{w:.5,...c}));
+ it.push(...cajetin('Diagrama de proceso (P&ID)','MCMI-'+S.equipo.tag+'-03','3 / 3'));
+ return{w:1000,h:700,items:it,id:'p3',nombre:'Plano 03 · Diagrama de proceso'};
+}
+function beltPoly(c1,r1,c2,r2,sg,t){const dx=c2[0]-c1[0],dy=c2[1]-c1[1],d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),al=Math.acos((r1-r2)/d),f=th+sg*al,n=[Math.cos(f),Math.sin(f)];const T1=[c1[0]+r1*n[0],c1[1]+r1*n[1]],T2=[c2[0]+r2*n[0],c2[1]+r2*n[1]];return[T1,T2,[T2[0]+n[0]*t,T2[1]+n[1]*t],[T1[0]+n[0]*t,T1[1]+n[1]*t]].map(q=>q.map(v=>+v.toFixed(1)))}
+function isolators(xs,y){const it=[];xs.forEach(x=>{it.push(R(x,y,26,4,{fill:'#cfd8e3',part:'BAS'}),PL([[x+3,y+4],[x+8,y+9],[x+18,y+6],[x+8,y+13],[x+18,y+10],[x+23,y+18]],{w:1,part:'BAS'}),R(x,y+18,26,4,{fill:'#cfd8e3',part:'BAS'}))});return it}
+function groundLine(x1,x2,y){const it=[L(x1,y,x2,y,{w:1.6})];for(let x=x1+8;x<x2;x+=16)it.push(L(x,y,x-9,y+10,{w:.6}));return it}
+function vplano1(){
+ const it=[],cy=300;const cl={layer:'EJES',dash:'center',color:'#c2410c',w:.8};
+ // base, pedestal, aisladores
+ it.push(...withPart('BAS',[R(100,490,700,20,{fill:'part'}),R(380,330,300,160,{fill:'part'})]),...isolators([130,330,540,760],510),...groundLine(80,830,532));
+ // entrada y compuerta
+ it.push(...withPart('CON',[R(40,200,12,200,{fill:'part'}),P([[52,212],[122,236],[122,364],[52,388]],{fill:'part'}),L(66,248,108,266,{w:1.6}),L(66,288,108,306,{w:1.6}),L(66,328,108,346,{w:1.6}),L(86,226,86,182,{w:1.2}),C(86,178,5,{fill:'#fff'}),R(64,156,44,16,{fill:'part'})]));
+ // carcasa
+ it.push(...withPart('CAR',[R(122,150,180,304,{fill:'part'}),R(140,70,144,80,{fill:'part'}),R(128,58,168,12,{fill:'part'}),R(140,454,30,36,{fill:'part'}),R(254,454,30,36,{fill:'part'})]),L(122,200,302,200,{w:.6}),L(122,404,302,404,{w:.6}));
+ // rodete (oculto)
+ it.push(...withPart('ROD',[P([[160,215],[262,208],[262,392],[160,385]],{fill:'part',dash:'hidden',w:1}),R(250,284,24,32,{fill:'part',dash:'hidden',w:1})]));
+ // eje
+ it.push(...withPart('EJE',[R(262,292,508,16,{fill:'part'})]));
+ // chumaceras
+ const chum=(x,code)=>withPart(code,[R(x-13,322,96,8,{fill:'part'}),P([[x,322],[x,284],[x+11,270],[x+59,270],[x+70,284],[x+70,322]],{fill:'part'}),C(x+35,300,9,{fill:'#fff',w:.8}),C(x+35,264,4,{fill:'#fff',w:.8}),C(x-4,326,2.5,{w:.7}),C(x+74,326,2.5,{w:.7})]);
+ it.push(...chum(402,'CHL'),...chum(602,'CHM'));
+ // motor (delante del pedestal)
+ it.push(...withPart('MOT',[R(555,435,30,55,{fill:'part'}),R(672,435,30,55,{fill:'part'}),R(540,345,175,90,{fill:'part'}),R(600,325,50,20,{fill:'part'}),R(715,384,15,12,{fill:'part'})]));
+ for(let y=355;y<=425;y+=10)it.push(L(550,y,705,y,{w:.6,part:'MOT'}));
+ // poleas y correas
+ it.push(...withPart('POL',[R(720,278,50,44,{fill:'part'}),R(730,220,30,160,{fill:'part'}),R(730,360,26,60,{fill:'part'})]));
+ [738,745,752].forEach(x=>it.push(L(x,224,x,376,{w:.6,part:'POL'})));
+ it.push(...withPart('COR',[R(730,213,30,7,{fill:'part'}),R(730,420,26,7,{fill:'part'}),R(731,380,7,40,{fill:'part'}),R(752,380,7,40,{fill:'part'})]));
+ it.push(R(712,204,66,232,{dash:'hidden',w:.9,layer:'OCULTO'}),T(745,446,'guarda',8,{anchor:'middle',layer:'TEXTO'}));
+ it.push(L(28,cy,800,cy,cl),L(212,40,212,470,cl));
+ it.push(...flowArrow(18,cy,38,cy),T(18,cy-10,'AIRE',9,{bold:true,color:'#2563eb',layer:'FLUJO'}),...flowArrow(212,140,212,42),T(224,52,'DESCARGA',9.5,{bold:true,color:'#2563eb',layer:'FLUJO'}));
+ const B=(k,bx,by,tx,ty)=>balloon(PARTS[k].num,bx,by,tx,ty);
+ it.push(...B('CON',40,130,80,166),...B('CAR',350,140,302,172),...B('ROD',100,110,166,222),...B('EJE',345,235,345,294),...B('CHL',437,215,437,272),...B('CHM',637,215,637,272),
+  ...B('POL',810,190,760,232),...B('COR',745,165,745,214),...B('MOT',800,460,712,430),...B('BAS',70,470,104,500));
+ it.push(T(500,553,'VISTA LATERAL · ELEVACIÓN',12,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(...tablaPartes(counts()),...cajetin('Ventilador centrífugo · Vista lateral','MCMI-'+S.equipo.tag+'-01','1 / 2'));
+ return{w:1000,h:700,items:it,id:'v1',nombre:'Plano 01 · Vista lateral'};
+}
+function vplano2(){
+ const it=[],cx=380,cy=300,r0=110,k=14;const cl={layer:'EJES',dash:'center',color:'#c2410c',w:.8};
+ const sp=[];for(let a=-90;a<=180;a+=5){const f=a*Math.PI/180,r=r0+k*(a+90)*Math.PI/180;sp.push([+(cx+r*Math.cos(f)).toFixed(1),+(cy+r*Math.sin(f)).toFixed(1)])}
+ const xl=sp[sp.length-1][0];
+ // base
+ it.push(...withPart('BAS',[R(150,490,600,22,{fill:'part'}),R(320,360,120,130,{fill:'part'})]),...isolators([170,330,560,700],512),...groundLine(120,800,534));
+ // carcasa espiral con descarga
+ it.push(...withPart('CAR',[R(292,440,20,50,{fill:'part'}),R(448,440,20,50,{fill:'part'}),P([...sp,[xl,72],[cx,72],[cx,r0>0?cy-r0:cy]],{fill:'part',w:1.6}),R(xl-14,60,cx-xl+28,12,{fill:'part'})]));
+ // rodete (oculto) con álabes curvados hacia atrás
+ const rod=[C(cx,cy,92,{fill:'part',dash:'hidden',w:1}),C(cx,cy,40,{dash:'hidden',w:.8})];
+ for(let i=0;i<10;i++){const a0=i*36;const pts=[];for(let r=40;r<=90;r+=10){const a=(a0+(r-40)/50*28)*Math.PI/180;pts.push([+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)])}rod.push(PL(pts,{dash:'hidden',w:.9}))}
+ it.push(...withPart('ROD',rod));
+ // chumacera lado polea (vista de frente)
+ it.push(...withPart('CHM',[R(318,350,124,10,{fill:'part'}),P([[348,318],[412,318],[428,350],[332,350]],{fill:'part'}),C(cx,cy,34,{fill:'part'}),C(324,355,2.5,{w:.7}),C(436,355,2.5,{w:.7})]));
+ // motor (vista de frente)
+ const mc=[650,390];
+ it.push(...withPart('MOT',[R(585,465,30,25,{fill:'part'}),R(685,465,30,25,{fill:'part'}),R(620,295,60,20,{fill:'part'}),R(575,315,150,150,{fill:'part'}),C(mc[0],mc[1],62,{w:.8})]));
+ for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;it.push(L(+(mc[0]+64*Math.cos(a)).toFixed(1),+(mc[1]+64*Math.sin(a)).toFixed(1),+(mc[0]+72*Math.cos(a)).toFixed(1),+(mc[1]+72*Math.sin(a)).toFixed(1),{w:.6,part:'MOT'}))}
+ // correas
+ it.push(...withPart('COR',[P(beltPoly([cx,cy],75,mc,30,1,7),{fill:'part',w:.8}),P(beltPoly([cx,cy],75,mc,30,-1,7),{fill:'part',w:.8})]));
+ // poleas
+ it.push(...withPart('POL',[C(cx,cy,75,{fill:'part',w:1.4}),C(cx,cy,68,{w:.6}),C(cx,cy,24,{fill:'#fff',w:1}),C(mc[0],mc[1],30,{fill:'part',w:1.3}),C(mc[0],mc[1],24,{w:.6}),C(mc[0],mc[1],10,{fill:'#fff',w:.9})]));
+ it.push(...withPart('EJE',[C(cx,cy,12,{fill:'part'}),R(cx-3,cy-14,6,5,{fill:'#fff',w:.6})]),C(mc[0],mc[1],5,{fill:'#c9d3de',w:.8,part:'MOT'}));
+ // guarda de correas
+ it.push(P([[296,212],[464,212],[706,344],[706,434],[596,434],[296,388]],{dash:'hidden',w:.9,layer:'OCULTO'}),T(560,300,'guarda de correas',8,{anchor:'middle',layer:'TEXTO'}));
+ it.push(L(cx-110,cy,cx+120,cy,cl),L(cx,cy-110,cx,cy+110,cl),L(mc[0]-90,mc[1],mc[0]+90,mc[1],cl),L(mc[0],mc[1]-90,mc[0],mc[1]+90,cl));
+ it.push(...flowArrow(292,150,292,40),T(304,46,'DESCARGA DE AIRE',9.5,{bold:true,color:'#2563eb',layer:'FLUJO'}));
+ const B=(k,bx,by,tx,ty)=>balloon(PARTS[k].num,bx,by,tx,ty);
+ it.push(...B('CAR',150,240,204,240),...B('ROD',150,330,297,322),...B('EJE',470,160,390,293),...B('CHM',240,420,325,355),...B('POL',560,240,440,255),
+  ...B('COR',520,460,520,402),...B('MOT',770,300,725,330),...B('BAS',800,470,748,500));
+ it.push(T(500,553,'VISTA FRONTAL DESDE EL LADO DE TRANSMISIÓN',12,{anchor:'middle',bold:true,layer:'TEXTO'}));
+ it.push(...tablaPartes(counts()),...cajetin('Ventilador · Vista frontal y transmisión','MCMI-'+S.equipo.tag+'-02','2 / 2'));
+ return{w:1000,h:700,items:it,id:'v2',nombre:'Plano 02 · Vista frontal y transmisión'};
+}
+const PLANOS_T={bomba:[['p1','Plano 01 · Vista general',plano1,true],['p2','Plano 02 · Corte seccional',plano2,true],['p3','Plano 03 · Diagrama de proceso',plano3,false]],
+ ventilador:[['v1','Plano 01 · Vista lateral',vplano1,true],['v2','Plano 02 · Vista frontal y transmisión',vplano2,true]],generico:[]};
+const planosOf=()=>PLANOS_T[S.tipo]||[];
+const planoById=id=>planosOf().find(x=>x[0]===id);
+const PLANOS=new Proxy({},{get:(t,k)=>{const x=planoById(k);return x?x[2]:undefined}});
+const canHeat=id=>!!(planoById(id)||[])[3];
+function heatDrawing(){const l=planosOf();if(S.tipo==='bomba')return plano2();if(S.tipo==='ventilador')return vplano2();return null}
+const heatId=()=>S.tipo==='bomba'?'p2':S.tipo==='ventilador'?'v2':null;
+
+function itemSVG(it,o){
+ const part=it.part, selected=part&&o.sel===part, fillable=part&&it.fill;
+ let fill='none';
+ if(it.fill){if(fillable&&(it.fill==='part'||it.fill==='hatch'))fill=o.heat?heatColor(o.cnt[part]||0):(it.fill==='part'?PARTS[part].tint:'url(#hatch)');else fill=it.fill==='hatch'?'url(#hatch)':it.fill}
+ if(fillable&&o.heat&&it.fill!=='part'&&it.fill!=='hatch'&&it.fill!=='#ffffff')fill=heatColor(o.cnt[part]||0);
+ if(selected&&fillable&&it.fill!=='#ffffff')fill='#ffb27a';
+ const stroke=selected?'#e8590c':(it.color||INK), sw=it.w===0?0:(it.w||1.3)+(selected?1:0);
+ const dash=it.dash==='center'?' stroke-dasharray="16 4 3 4"':it.dash==='hidden'?' stroke-dasharray="6 4"':'';
+ const pa=part&&o.interactive?` data-part="${part}" class="pt"`:'';
+ const st=` stroke="${stroke}" stroke-width="${sw}"${dash} vector-effect="non-scaling-stroke"`;
+ switch(it.t){
+  case'line':return`<line x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}"${st}${pa}/>`;
+  case'rect':return`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${fill}"${st.replace(`stroke-width="${sw}"`,`stroke-width="${(it.lw||1.3)+(selected?1:0)}"`)}${pa}/>`;
+  case'circle':return`<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${fill}"${st}${pa}/>`;
+  case'arc':{const a1=it.a1*Math.PI/180,a2=it.a2*Math.PI/180,sw2=((it.a2-it.a1)%360+360)%360;const x1=it.cx+it.r*Math.cos(a1),y1=it.cy-it.r*Math.sin(a1),x2=it.cx+it.r*Math.cos(a2),y2=it.cy-it.r*Math.sin(a2);return`<path d="M${x1} ${y1} A${it.r} ${it.r} 0 ${sw2>180?1:0} 0 ${x2} ${y2}" fill="none"${st}${pa}/>`}
+  case'poly':{const d=it.pts.map(p=>p.join(',')).join(' ');return it.closed?`<polygon points="${d}" fill="${fill}"${st}${pa}/>`:`<polyline points="${d}" fill="none"${st}${pa}/>`}
+  case'text':return`<text x="${it.x}" y="${it.y}" font-size="${it.s}" text-anchor="${it.anchor||'start'}"${it.bold?' font-weight="700"':''} fill="${it.color||INK}">${esc(it.txt)}</text>`;
+ }
+ return'';
+}
+function svgOf(d,o={}){
+ o={heat:false,sel:null,interactive:false,cnt:counts(),...o};
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.w} ${d.h}" width="${d.w}" height="${d.h}" font-family="Arial, Helvetica, sans-serif"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8796ab" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="${d.w}" height="${d.h}" fill="#fff"/>`;
+ for(const it of d.items)s+=itemSVG(it,o);
+ return s+'</svg>';
+}
+
+/* ---------- DXF: exportar ---------- */
+const LAYC={CONTORNO:7,PIEZAS:5,EJES:1,OCULTO:8,TEXTO:7,COTAS:4,CAJETIN:7,FLUJO:5};
+const dxfTxt=s=>String(s).replace(/[^\x20-\x7e]/g,ch=>'\\U+'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
+function toDXF(d){
+ const H=d.h,o=[];const g=(c,v)=>o.push(String(c),String(v));const n=v=>(+v).toFixed(3);
+ g(0,'SECTION');g(2,'HEADER');g(9,'$ACADVER');g(1,'AC1009');g(9,'$INSUNITS');g(70,4);g(9,'$EXTMIN');g(10,0);g(20,0);g(30,0);g(9,'$EXTMAX');g(10,d.w);g(20,d.h);g(30,0);g(0,'ENDSEC');
+ g(0,'SECTION');g(2,'ENTITIES');
+ const lay=it=>it.t==='text'?'TEXTO':it.layer||(it.dash==='hidden'?'OCULTO':it.part?'PIEZAS':'CONTORNO');
+ const line=(x1,y1,x2,y2,l)=>{g(0,'LINE');g(8,l);g(62,LAYC[l]||7);g(10,n(x1));g(20,n(H-y1));g(30,0);g(11,n(x2));g(21,n(H-y2));g(31,0)};
+ for(const it of d.items){const l=lay(it);
+  if(it.t==='line')line(it.x1,it.y1,it.x2,it.y2,l);
+  else if(it.t==='rect'){const{x,y,w,h}=it;line(x,y,x+w,y,l);line(x+w,y,x+w,y+h,l);line(x+w,y+h,x,y+h,l);line(x,y+h,x,y,l)}
+  else if(it.t==='poly'){const p=it.pts;for(let i=0;i<p.length-1;i++)line(p[i][0],p[i][1],p[i+1][0],p[i+1][1],l);if(it.closed)line(p[p.length-1][0],p[p.length-1][1],p[0][0],p[0][1],l)}
+  else if(it.t==='circle'){g(0,'CIRCLE');g(8,l);g(62,LAYC[l]||7);g(10,n(it.cx));g(20,n(H-it.cy));g(30,0);g(40,n(it.r))}
+  else if(it.t==='arc'){g(0,'ARC');g(8,l);g(62,LAYC[l]||7);g(10,n(it.cx));g(20,n(H-it.cy));g(30,0);g(40,n(it.r));g(50,n(it.a1));g(51,n(it.a2))}
+  else if(it.t==='text'){const al=it.anchor==='middle'?1:it.anchor==='end'?2:0;g(0,'TEXT');g(8,l);g(62,LAYC[l]||7);g(10,n(it.x));g(20,n(H-it.y));g(30,0);g(40,n(it.s*.72));g(1,dxfTxt(it.txt));if(al){g(72,al);g(11,n(it.x));g(21,n(H-it.y));g(31,0)}}
+ }
+ g(0,'ENDSEC');g(0,'EOF');return o.join('\r\n')+'\r\n';
+}
+/* ---------- DXF: importar (visor básico) ---------- */
+function parseDXF(txt){
+ const ln=txt.split(/\r\n|\r|\n/);const pr=[];for(let i=0;i+1<ln.length;i+=2)pr.push([parseInt(ln[i].trim(),10),ln[i+1]]);
+ const ents=[];let inEnt=false,cur=null,poly=null,skipped=0;const uni=s=>s.replace(/\\U\+([0-9A-Fa-f]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+ const push=()=>{if(!cur)return;if(cur.type==='VERTEX'&&poly){if(cur[10]!=null)poly.pts.push([+cur[10][0],+cur[20][0]])}else if(cur.type==='POLYLINE'){poly={type:'POLY',pts:[],closed:(+(cur[70]?.[0]||0))&1}}else if(cur.type==='SEQEND'){if(poly)ents.push(poly);poly=null}else ents.push(cur);cur=null};
+ for(let i=0;i<pr.length;i++){const[c,v]=pr[i];const vt=(v||'').trim();
+  if(c===0&&vt==='SECTION'){const nx=pr[i+1];inEnt=nx&&nx[0]===2&&nx[1].trim()==='ENTITIES';continue}
+  if(!inEnt)continue;
+  if(c===0){push();if(vt==='ENDSEC'){inEnt=false;continue}cur={type:vt};continue}
+  if(cur){(cur[c]=cur[c]||[]).push(v)}
+ }
+ push();
+ const items=[];let mnx=Infinity,mny=Infinity,mxx=-Infinity,mxy=-Infinity;const ext=(x,y)=>{if(!isFinite(x)||!isFinite(y))return;mnx=Math.min(mnx,x);mny=Math.min(mny,y);mxx=Math.max(mxx,x);mxy=Math.max(mxy,y)};
+ const num=(e,c,k=0)=>e[c]&&e[c][k]!=null?parseFloat(e[c][k]):NaN;
+ for(const e of ents){
+  if(e.type==='LINE'){const a=[num(e,10),num(e,20),num(e,11),num(e,21)];if(a.every(isFinite)){items.push({k:'l',a});ext(a[0],a[1]);ext(a[2],a[3])}}
+  else if(e.type==='CIRCLE'){const x=num(e,10),y=num(e,20),r=num(e,40);if([x,y,r].every(isFinite)){items.push({k:'c',x,y,r});ext(x-r,y-r);ext(x+r,y+r)}}
+  else if(e.type==='ARC'){const x=num(e,10),y=num(e,20),r=num(e,40),a1=num(e,50),a2=num(e,51);if([x,y,r,a1,a2].every(isFinite)){items.push({k:'a',x,y,r,a1,a2});ext(x-r,y-r);ext(x+r,y+r)}}
+  else if(e.type==='LWPOLYLINE'){const xs=e[10]||[],ys=e[20]||[];const pts=xs.map((x,k)=>[parseFloat(x),parseFloat(ys[k])]).filter(p=>p.every(isFinite));if(pts.length>1){items.push({k:'p',pts,closed:(+(e[70]?.[0]||0))&1});pts.forEach(p=>ext(...p))}}
+  else if(e.type==='POLY'){if(e.pts.length>1){items.push({k:'p',pts:e.pts,closed:e.closed});e.pts.forEach(p=>ext(...p))}}
+  else if(e.type==='TEXT'||e.type==='MTEXT'){let x=num(e,10),y=num(e,20),h=num(e,40)||2.5;const al=+(e[72]?.[0]||0);if(al&&e[11]){x=num(e,11);y=num(e,21)}let t=uni((e[1]||[]).join('')+(e[3]||[]).join(''));if(e.type==='MTEXT')t=t.replace(/\\P/g,' ').replace(/\\[A-Za-z][^;]*;/g,'').replace(/[{}]/g,'');if(isFinite(x)&&isFinite(y)&&t){items.push({k:'t',x,y,h,t,al});ext(x,y)}}
+  else if(e.type==='POINT'){const x=num(e,10),y=num(e,20);if(isFinite(x)&&isFinite(y)){items.push({k:'c',x,y,r:0});ext(x,y)}}
+  else if(!['VERTEX','SEQEND','ATTRIB','ATTDEF'].includes(e.type))skipped++;
+ }
+ if(!items.length)throw new Error('No se encontraron entidades dibujables en el archivo.');
+ const W=mxx-mnx||1,Hh=mxy-mny||1,m=Math.max(W,Hh)*.04;
+ const X=x=>x-mnx+m,Y=y=>mxy-y+m;
+ const out=[];
+ for(const i of items){
+  if(i.k==='l')out.push(L(X(i.a[0]),Y(i.a[1]),X(i.a[2]),Y(i.a[3])));
+  else if(i.k==='c')out.push(i.r>0?C(X(i.x),Y(i.y),i.r):C(X(i.x),Y(i.y),W/400,{fill:INK}));
+  else if(i.k==='a')out.push({t:'arc',cx:X(i.x),cy:Y(i.y),r:i.r,a1:i.a1,a2:i.a2});
+  else if(i.k==='p')out.push(i.closed?P(i.pts.map(p=>[X(p[0]),Y(p[1])])):PL(i.pts.map(p=>[X(p[0]),Y(p[1])])));
+  else if(i.k==='t')out.push(T(X(i.x),Y(i.y),i.t,i.h*1.38,{anchor:i.al===1||i.al===4?'middle':i.al===2?'end':'start'}));
+ }
+ return{w:W+2*m,h:Hh+2*m,items:out,id:'dxf',nombre:'DXF importado',stats:{ent:items.length,skipped}};
+}
+
+/* ====================== visor interactivo ====================== */
+const V={view:'p1',heat:false,sel:null,vb:null,d:null};
+function curDrawing(){if(V.view==='dxf'){if(!S.dxf)return null;try{return parseDXF(S.dxf.text)}catch(e){return null}}const f=PLANOS[V.view];return f?f():null}
+function renderPlanbar(){const l=planosOf();if(!V.view||(V.view!=='dxf'&&!planoById(V.view)))V.view=l.length?l[0][0]:'dxf';
+ $('#planbar').innerHTML=l.map(x=>`<button class="chip ${V.view===x[0]?'on':''}" data-p="${x[0]}">${esc(x[1])}</button>`).join('')+`<button class="chip ${V.view==='dxf'?'on':''}" data-p="dxf">Visor DXF (AutoCAD)</button>`;
+ $('#dxfDemo').style.display=l.length?'':'none'}
+function renderViewer(keepVB){
+ renderPlanbar();
+ const el=$('#viewer');V.d=curDrawing();
+ $('#dxfCard').hidden=V.view!=='dxf';
+ const ch=canHeat(V.view);$('#heatSw').style.display=ch?'':'none';
+ if(!V.d){el.innerHTML=`<div class="empty" style="height:100%;display:grid;place-items:center"><div><b>Visor DXF</b><br>Selecciona un archivo .dxf abajo o pulsa “Probar con el Plano 02 exportado”.</div></div>`;$('#heatLeg').innerHTML='';renderPinfo();return}
+ el.innerHTML=svgOf(V.d,{heat:V.heat&&ch,sel:V.sel,interactive:true});
+ const svg=el.querySelector('svg');svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ if(!keepVB||!V.vb)V.vb={x:0,y:0,w:V.d.w,h:V.d.h};applyVB();
+ $('#heatLeg').innerHTML=V.heat&&ch?`<span><b>Mapa de fallas:</b></span><span><i style="background:${heatColor(0)}"></i>0 fallas</span><span><i style="background:${heatColor(1)}"></i>1 falla</span><span><i style="background:${heatColor(2)}"></i>2 fallas</span><span><i style="background:${heatColor(3)}"></i>3 o más</span>`:'';
+ renderPinfo();
+}
+function applyVB(){const svg=$('#viewer svg');if(svg&&V.vb)svg.setAttribute('viewBox',`${V.vb.x} ${V.vb.y} ${V.vb.w} ${V.vb.h}`)}
+function svgPt(cx,cy){const svg=$('#viewer svg');const r=svg.getBoundingClientRect();const s=Math.max(V.vb.w/r.width,V.vb.h/r.height);const ox=(r.width-V.vb.w/s)/2,oy=(r.height-V.vb.h/s)/2;return{x:V.vb.x+(cx-r.left-ox)*s,y:V.vb.y+(cy-r.top-oy)*s,s}}
+function zoomAt(f,px,py){if(!V.d)return;const min=V.d.w/40,max=V.d.w*3;const nw=Math.min(max,Math.max(min,V.vb.w*f));f=nw/V.vb.w;V.vb={x:px-(px-V.vb.x)*f,y:py-(py-V.vb.y)*f,w:V.vb.w*f,h:V.vb.h*f};applyVB()}
+function zoomC(f){zoomAt(f,V.vb.x+V.vb.w/2,V.vb.y+V.vb.h/2)}
+(function(){
+ const el=$('#viewer'),pts=new Map();let st=null,moved=false,pin=null;
+ el.addEventListener('pointerdown',e=>{if(!V.d)return;el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(pts.size===1)st={x:e.clientX,y:e.clientY,vb:{...V.vb}};
+  if(pts.size===2){const[a,b]=[...pts.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y),vb:{...V.vb},c:svgPt((a.x+b.x)/2,(a.y+b.y)/2)};moved=true}});
+ el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1&&st){const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){const r=el.getBoundingClientRect();const s=Math.max(st.vb.w/r.width,st.vb.h/r.height);V.vb={...st.vb,x:st.vb.x-dx*s,y:st.vb.y-dy*s};applyVB()}}
+  else if(pts.size===2&&pin){const[a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d>0){V.vb={...pin.vb};zoomAt(pin.d/d,pin.c.x,pin.c.y)}}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+  if(!moved&&e.type==='pointerup'){const hit=document.elementFromPoint(e.clientX,e.clientY);const p=hit&&hit.closest&&hit.closest('[data-part]');selectPart(p?p.dataset.part:null)}
+  if(pts.size<2)pin=null;if(pts.size===1){const v=[...pts.values()][0];st={x:v.x,y:v.y,vb:{...V.vb}}}else if(!pts.size)st=null};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{if(!V.d)return;e.preventDefault();const p=svgPt(e.clientX,e.clientY);zoomAt(e.deltaY>0?1.15:1/1.15,p.x,p.y)},{passive:false});
+})();
+function selectPart(p){V.sel=p&&PARTS[p]?p:null;renderViewer(true)}
+function renderPinfo(){
+ const el=$('#pinfo');
+ if(V.view==='dxf'){el.innerHTML=`<h3>Visor de archivos DXF</h3><p style="font-size:14px;margin-top:0">Este visor representa la <b>recepción de datos CAD</b>: un plano hecho en AutoCAD u otro programa se abre aquí sin necesidad de tener AutoCAD instalado.</p>${S.dxf?`<div class="mini"><span>Archivo</span><b>${esc(S.dxf.nombre)}</b></div><div class="mini"><span>Entidades dibujadas</span><b>${V.d?V.d.stats.ent:0}</b></div><div class="mini"><span>Entidades no soportadas</span><b>${V.d?V.d.stats.skipped:0}</b></div>`:'<p class="note">Aún no se ha abierto ningún archivo.</p>'}`;return}
+ if(V.view==='p3'&&!V.sel){el.innerHTML=`<h3>Diagrama de proceso</h3><p style="font-size:14px;margin-top:0">Muestra cómo está instalada la bomba: toma agua del tanque TK-101, la impulsa hacia los usuarios (E-201) y el agua regresa al tanque.</p><p style="font-size:14px">Las líneas punteadas son <b>señales de datos</b>: los sensores de vibración (VT-101) y temperatura (TT-101) envían información al módulo CMMS, que a su vez intercambia datos con SAP PM mediante Excel.</p><p class="note">Toca la bomba o el motor para ver sus datos.</p>`;return}
+ if(!V.sel){const c=calc();el.innerHTML=`<h3>Información de piezas</h3><p style="font-size:14px;margin-top:0">Toca cualquier pieza del dibujo (por ejemplo, el motor) para ver qué es, para qué sirve y cuántas veces ha fallado.</p>${c.crit?`<div class="calcbox">Pieza con más fallas en el período: <b>${esc(PARTS[c.crit].n)}</b> (${c.byPart[c.crit].n} fallas).</div>`:''}<p class="note" style="margin-top:12px">Activa “Mapa de fallas” para colorear las piezas según la cantidad de fallas.</p>`;return}
+ const p=PARTS[V.sel],c=calc(),b=c.byPart[V.sel];
+ el.innerHTML=`<h4><span class="num">${p.num}</span>${esc(p.n)}</h4><span class="pill">Código ${V.sel}</span>
+ <p><b>¿Para qué sirve?</b><br>${esc(p.f)}</p>
+ <p><b>Fallas típicas:</b> ${p.modos.map(esc).join(', ')}.</p>
+ <div class="mini"><span>Fallas registradas</span><b>${b.n}</b></div>
+ <div class="mini"><span>Horas totales de reparación</span><b>${fmt(b.ttr,1)} h</b></div>
+ <div class="mini"><span>Última falla</span><b>${b.last?fD(b.last.inicio)+' · '+esc(b.last.modo):'—'}</b></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri sm" id="pReg">Registrar falla en esta pieza</button><button class="btn sm" id="pHist">Ver en historial</button><button class="btn sm" id="pX">Cerrar</button></div>`;
+ $('#pReg').onclick=()=>{resetForm();$('#fPart').value=V.sel;fillModos();go('registrar')};
+ $('#pHist').onclick=()=>{$('#hPart').value=V.sel;go('historial')};
+ $('#pX').onclick=()=>selectPart(null);
+}
+$('#planbar').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;V.view=b.dataset.p;V.sel=null;V.vb=null;renderViewer()});
+$('#zIn').onclick=()=>zoomC(1/1.3);$('#zOut').onclick=()=>zoomC(1.3);$('#zFit').onclick=()=>{if(V.d){V.vb={x:0,y:0,w:V.d.w,h:V.d.h};applyVB()}};
+$('#heatChk').onchange=e=>{V.heat=e.target.checked;renderViewer(true)};
+const fname=()=>V.view==='dxf'?'DXF_importado':(V.d?V.d.nombre.replace(/[^A-Za-z0-9]+/g,'_').replace(/_+$/,''):'plano')+'_'+S.equipo.tag;
+$('#dlSvg').onclick=()=>{if(!V.d)return;download(new Blob([svgOf(V.d,{heat:V.heat&&canHeat(V.view)})],{type:'image/svg+xml'}),fname()+'.svg')};
+$('#dlDxf').onclick=()=>{if(!V.d)return;if(V.view==='dxf'){download(new Blob([S.dxf.text],{type:'application/dxf'}),S.dxf.nombre);return}download(new Blob([toDXF(V.d)],{type:'application/dxf'}),fname()+'.dxf');toast('Plano exportado en formato DXF (AutoCAD)','ok')};
+$('#dlPng').onclick=()=>{if(!V.d)return;const svg=svgOf(V.d,{heat:V.heat&&canHeat(V.view)});const img=new Image();const k=V.d.w<1200?2.4:1;img.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(V.d.w*k);c.height=Math.round(V.d.h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>download(b,fname()+'.png'),'image/png')};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+$('#prPlano').onclick=()=>{if(!V.d)return;printHTML(`<div class="rplano solo-plano">${svgOf(V.d,{heat:V.heat&&canHeat(V.view),sel:V.sel})}</div>`,true)};
+$('#dxfBtns').addEventListener('click',e=>{const b=e.target.closest('[data-dxf]');if(!b)return;const d=PLANOS[b.dataset.dxf]();download(new Blob([toDXF(d)],{type:'application/dxf'}),d.nombre.replace(/[^A-Za-z0-9]+/g,'_').replace(/_+$/,'')+'_'+S.equipo.tag+'.dxf');toast('Plano exportado en formato DXF','ok')});
+$('#dxfIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>3e6){toast('El archivo es muy grande para este visor (máx. 3 MB).','bad');return}
+ const txt=await f.text();try{const d=parseDXF(txt);S.dxf={nombre:f.name,text:txt};if(!save(true)){toast('El DXF se muestra, pero no cabe en la memoria para guardarlo.','bad')}V.vb=null;renderViewer();$('#dxfInfo').textContent=`Se dibujaron ${d.stats.ent} entidades.`;toast('Archivo DXF abierto correctamente','ok')}catch(err){toast('No se pudo leer el DXF: '+err.message,'bad')}e.target.value=''};
+$('#dxfDemo').onclick=()=>{const l=planosOf();if(!l.length)return;const d=l[l.length>1?1:0][2]();const txt=toDXF(d);S.dxf={nombre:'Plano_02_exportado_'+S.equipo.tag+'.dxf',text:txt};save(true);V.vb=null;renderViewer();toast('Se exportó el plano a DXF y se volvió a abrir en el visor','ok')};
+$('#dxfClear').onclick=()=>{S.dxf=null;save();V.vb=null;renderViewer()};
+
+/* ---------- galería ---------- */
+function compressImg(file,max=1100,q=.72){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('No se pudo leer la imagen'))};img.src=u})}
+$('#imgIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=await compressImg(f);const im={id:'img'+Date.now(),titulo:$('#imgTit').value.trim()||f.name.replace(/\.[^.]+$/,''),fecha:new Date().toISOString().slice(0,16),data};S.imagenes.push(im);if(!save()){S.imagenes.pop();return}$('#imgTit').value='';renderGal();toast('Imagen agregada','ok')}catch(err){toast(err.message,'bad')}e.target.value=''};
+function allImgs(){const f=S.fallas.filter(x=>x.foto).map(x=>({id:'f'+x.id,titulo:'Falla '+x.id+' · '+(PARTS[x.parte]?.n||x.parte),fecha:x.inicio,data:x.foto,fromFalla:x.id}));return[...S.imagenes,...f]}
+function renderGal(){const a=allImgs();$('#galCount').textContent=a.length?a.length+' imagen(es)':'';
+ $('#gal').innerHTML=a.length?a.map(i=>`<div class="g" data-img="${i.id}"><img src="${i.data}" alt="${esc(i.titulo)}"><div class="cap"><b>${esc(i.titulo)}</b><span class="note">${fD(i.fecha)}${i.fromFalla?' · foto de falla':''}</span></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Todavía no hay imágenes. Agrega una foto del equipo o de una falla.</div>'}
+$('#gal').addEventListener('click',e=>{const g=e.target.closest('[data-img]');if(!g)return;const i=allImgs().find(x=>x.id===g.dataset.img);if(!i)return;
+ const b=modal(`<div class="mh"><h3>${esc(i.titulo)}</h3><button class="btn sm" data-close>Cerrar</button></div><img class="big" src="${i.data}" alt=""><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" id="iDl">⬇ Descargar</button>${i.fromFalla?'':'<button class="btn sm danger" id="iDel">Eliminar</button>'}</div>`);
+ b.querySelector('#iDl').onclick=()=>{fetch(i.data).then(r=>r.blob()).then(bl=>download(bl,i.titulo.replace(/[^A-Za-z0-9áéíóúñÁÉÍÓÚÑ -]+/g,'').trim().replace(/\s+/g,'_')+'.jpg'))};
+ const d=b.querySelector('#iDel');if(d)d.onclick=async()=>{if(await ask('Eliminar imagen','¿Seguro que deseas eliminar esta imagen?','Eliminar',true)){S.imagenes=S.imagenes.filter(x=>x.id!==i.id);save();renderGal()}}});
+
+/* ====================== registrar ====================== */
+let editId=null,fotoData=null;
+function fillParts(sel,all){sel.innerHTML=(all?'<option value="">Todos los componentes</option>':'')+PORD.map(p=>`<option value="${p}">${PARTS[p].num}. ${esc(PARTS[p].n)}</option>`).join('')}
+function fillModos(cur){const p=$('#fPart').value;const ms=[...(PARTS[p]?.modos||[]),'Otro'];if(cur&&!ms.includes(cur))ms.unshift(cur);$('#fModo').innerHTML=ms.map(m=>`<option>${esc(m)}</option>`).join('');if(cur)$('#fModo').value=cur}
+$('#fCausa').innerHTML=CAUSAS.map(c=>`<option>${esc(c)}</option>`).join('');
+fillParts($('#fPart'));fillParts($('#hPart'),true);
+$('#fPart').onchange=()=>fillModos();
+const updTTR=()=>{const h=hrs($('#fIni').value,$('#fFin').value);$('#fTTR').innerHTML=isFinite(h)?(h<0?'<b style="color:var(--bad)">La fecha de fin debe ser posterior al inicio.</b>':`Tiempo de reparación (TTR) calculado: <b>${fmt(h,2)} h</b> (${fmt(h*60,0)} minutos)`):'Tiempo de reparación: — (indica inicio y fin)'};
+$('#fIni').oninput=updTTR;$('#fFin').oninput=updTTR;
+function nowLocal(){const d=new Date();d.setSeconds(0,0);return`${d.getFullYear()}-${pd(d.getMonth()+1)}-${pd(d.getDate())}T${pd(d.getHours())}:${pd(d.getMinutes())}`}
+function nextId(){const m=DB.equipos.flatMap(e=>e.fallas).reduce((a,f)=>Math.max(a,parseInt(f.id,10)||0),10000000);return String(m+1)}
+function renderFoto(){$('#fFotoPrev').innerHTML=fotoData?`<img src="${fotoData}" alt="foto"><button class="btn sm danger" id="fFotoX">Quitar foto</button>`:'';const x=$('#fFotoX');if(x)x.onclick=()=>{fotoData=null;renderFoto()}}
+function resetForm(){editId=null;fotoData=null;$('#fTitle').textContent='Nuevo aviso de avería';$('#fId').textContent='Aviso N.° '+nextId();$('#fIni').value='';$('#fFin').value='';$('#fPart').value=PORD[0]||'';fillModos();$('#fCausa').value=CAUSAS[0];$('#fTec').value='';$('#fDesc').value='';$('#fFoto').value='';$('#fCancel').hidden=true;renderFoto();updTTR()}
+$('#fFoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{fotoData=await compressImg(f,1000,.7);renderFoto()}catch(err){toast(err.message,'bad')}};
+$('#fCancel').onclick=resetForm;
+$('#fSave').onclick=()=>{
+ const ini=$('#fIni').value,fin=$('#fFin').value,h=hrs(ini,fin);
+ if(!ini||!fin){toast('Indica la fecha y hora de inicio y de fin.','bad');return}
+ if(!(h>=0)){toast('La fecha de fin debe ser posterior al inicio.','bad');return}
+ const rec={id:editId||nextId(),clase:'M2',inicio:ini,fin,parte:$('#fPart').value,modo:$('#fModo').value,causa:$('#fCausa').value,desc:$('#fDesc').value.trim(),tecnico:$('#fTec').value.trim(),foto:fotoData};
+ const prev=JSON.stringify(S.fallas);
+ if(editId){S.fallas=S.fallas.map(f=>f.id===editId?rec:f)}else S.fallas.push(rec);
+ if(!save()){S.fallas=JSON.parse(prev);return}
+ toast(editId?'Aviso actualizado':'Aviso '+rec.id+' guardado. Los cálculos se actualizaron.','ok');
+ if(!S.operacion.find(o=>o.mes===monthOf(ini)))setTimeout(()=>toast('Recuerda registrar las horas operadas de '+mLong(monthOf(ini))+' para que el TPEF sea correcto.'),3400);
+ resetForm();renderAll();
+};
+function editFalla(id){const f=S.fallas.find(x=>x.id===id);if(!f)return;editId=id;fotoData=f.foto||null;$('#fTitle').textContent='Editar aviso de avería';$('#fId').textContent='Aviso N.° '+id;$('#fIni').value=f.inicio;$('#fFin').value=f.fin;$('#fPart').value=f.parte;fillModos(f.modo);$('#fCausa').value=CAUSAS.includes(f.causa)?f.causa:'Otra';$('#fTec').value=f.tecnico||'';$('#fDesc').value=f.desc||'';$('#fCancel').hidden=false;renderFoto();updTTR();go('registrar')}
+$('#oMes').oninput=()=>{const m=$('#oMes').value;if(/^\d{4}-\d{2}$/.test(m)){const mx=daysIn(m)*24,o=S.operacion.find(x=>x.mes===m);$('#oHint').innerHTML=`${mLong(m)} tiene ${daysIn(m)} días → máximo ${mx} h.${o?` <b>Ya existe un registro (${fmt(o.horas,1)} h); se reemplazará.</b>`:''}`;if(o){$('#oHrs').value=o.horas;$('#oObs').value=o.obs||''}}};
+$('#oSave').onclick=()=>{const m=$('#oMes').value.trim(),h=parseFloat(String($('#oHrs').value).replace(',','.'));
+ if(!/^\d{4}-\d{2}$/.test(m)){toast('Indica el mes (formato AAAA-MM).','bad');return}
+ if(!(h>=0)){toast('Indica las horas operadas.','bad');return}
+ if(h>daysIn(m)*24){toast(`Un mes de ${daysIn(m)} días no puede tener más de ${daysIn(m)*24} h.`,'bad');return}
+ const i=S.operacion.findIndex(o=>o.mes===m),r={mes:m,horas:h,obs:$('#oObs').value.trim()};if(i>=0)S.operacion[i]=r;else S.operacion.push(r);
+ S.operacion.sort((a,b)=>a.mes.localeCompare(b.mes));save();$('#oHrs').value='';$('#oObs').value='';toast('Horas de '+mLong(m)+' guardadas','ok');renderAll()};
+
+/* ====================== historial ====================== */
+function renderHist(){
+ const c=calc(),fp=$('#hPart').value,q=$('#hQ').value.trim().toLowerCase();
+ const rows=c.fallas.filter(f=>(!fp||f.parte===fp)&&(!q||[f.id,f.modo,f.causa,f.desc,f.tecnico,PARTS[f.parte]?.n].join(' ').toLowerCase().includes(q))).reverse();
+ $('#hCount').textContent=`${rows.length} de ${c.N} avisos`;
+ $('#hTab').innerHTML=`<thead><tr><th>Aviso</th><th>Inicio</th><th>Fin</th><th>TTR (h)</th><th>Componente</th><th>Modo de falla</th><th>Causa</th><th>Técnico</th><th>Foto</th><th></th></tr></thead><tbody>`+
+ (rows.length?rows.map(f=>`<tr><td data-l="Aviso"><b>${esc(f.id)}</b></td><td data-l="Inicio">${fDT(f.inicio)}</td><td data-l="Fin">${fDT(f.fin)}</td><td class="n" data-l="TTR (h)">${fmt(f.ttr,2)}</td><td data-l="Componente">${esc(PARTS[f.parte]?.n||f.parte)}</td><td data-l="Modo">${esc(f.modo)}</td><td data-l="Causa">${esc(f.causa)}</td><td data-l="Técnico">${esc(f.tecnico||'—')}</td><td data-l="Foto">${f.foto?`<img class="th" src="${f.foto}" data-ph="${esc(f.id)}" alt="foto">`:'—'}</td><td data-l="Acciones"><div class="acts"><button class="btn sm" data-ver="${esc(f.id)}">Ver</button><button class="btn sm" data-ed="${esc(f.id)}">Editar</button><button class="btn sm danger" data-del="${esc(f.id)}">Borrar</button></div></td></tr>`).join(''):`<tr><td colspan="10"><div class="empty">No hay avisos que coincidan.</div></td></tr>`)+'</tbody>';
+ const bm=Object.fromEntries(c.byMonth.map(b=>[b.m,b]));
+ $('#oCount').textContent=`${c.ops.length} meses · ${fmt(c.sumOp,1)} h operadas`;
+ $('#oTab').innerHTML=`<thead><tr><th>Mes</th><th>Horas operadas</th><th>Fallas</th><th>Horas de reparación</th><th>Disponibilidad</th><th>Observación</th><th></th></tr></thead><tbody>`+
+ (c.ops.length?c.ops.map(o=>{const b=bm[o.mes]||{n:0,ttr:0,D:null};return`<tr><td data-l="Mes"><b>${mLong(o.mes)}</b></td><td class="n" data-l="Horas operadas">${fmt(o.horas,1)}</td><td class="n" data-l="Fallas">${b.n}</td><td class="n" data-l="Reparación (h)">${fmt(b.ttr,1)}</td><td class="n" data-l="Disponibilidad">${b.D==null?'—':fmt(b.D*100,2)+' %'}</td><td data-l="Observación">${esc(o.obs||'—')}</td><td data-l="Acciones"><div class="acts"><button class="btn sm" data-oed="${o.mes}">Editar</button><button class="btn sm danger" data-odel="${o.mes}">Borrar</button></div></td></tr>`}).join(''):`<tr><td colspan="7"><div class="empty">Sin registros de operación.</div></td></tr>`)+'</tbody>';
+}
+$('#hPart').onchange=renderHist;$('#hQ').oninput=renderHist;
+function verFalla(id){const f=calc().fallas.find(x=>x.id===id);if(!f)return;
+ modal(`<div class="mh"><h3>Aviso de avería N.° ${esc(f.id)}</h3><button class="btn sm" data-close>Cerrar</button></div>
+ <div class="grid g2"><div><div class="mini"><span>Clase de aviso</span><b>M2 · Avería</b></div><div class="mini"><span>Equipo</span><b>${esc(S.equipo.tag)}</b></div><div class="mini"><span>Componente</span><b>${esc(PARTS[f.parte]?.n||f.parte)}</b></div><div class="mini"><span>Modo de falla</span><b>${esc(f.modo)}</b></div><div class="mini"><span>Causa</span><b>${esc(f.causa)}</b></div><div class="mini"><span>Inicio</span><b>${fDT(f.inicio)}</b></div><div class="mini"><span>Fin</span><b>${fDT(f.fin)}</b></div><div class="mini"><span>Tiempo de reparación</span><b>${fmt(f.ttr,2)} h</b></div><div class="mini"><span>Técnico</span><b>${esc(f.tecnico||'—')}</b></div><p style="font-size:14px">${esc(f.desc||'')}</p></div>
+ <div>${f.foto?`<img class="big" src="${f.foto}" alt="foto">`:'<div class="empty">Sin foto adjunta</div>'}</div></div>`)}
+$('#hTab').addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.ver||t.dataset.ph)verFalla(t.dataset.ver||t.dataset.ph);
+ if(t.dataset.ed)editFalla(t.dataset.ed);
+ if(t.dataset.del&&await ask('Borrar aviso',`¿Seguro que deseas borrar el aviso N.° ${esc(t.dataset.del)}? Esta acción no se puede deshacer.`,'Borrar',true)){S.fallas=S.fallas.filter(f=>f.id!==t.dataset.del);save();toast('Aviso borrado');renderAll()}});
+$('#oTab').addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.oed){const o=S.operacion.find(x=>x.mes===t.dataset.oed);$('#oMes').value=o.mes;$('#oHrs').value=o.horas;$('#oObs').value=o.obs||'';$('#oMes').oninput();go('registrar')}
+ if(t.dataset.odel&&await ask('Borrar registro',`¿Borrar las horas de ${mLong(t.dataset.odel)}?`,'Borrar',true)){S.operacion=S.operacion.filter(o=>o.mes!==t.dataset.odel);save();renderAll()}});
+
+/* ====================== panel ====================== */
+function renderPanel(){
+ const c=calc();
+ $('#panelSub').innerHTML=c.desde?`Equipo <b>${esc(S.equipo.tag)}</b> · ${esc(S.equipo.nombre)} · Período analizado: <b>${mLong(c.desde)}</b> a <b>${mLong(c.hasta)}</b>`:'Aún no hay datos. Registra horas de operación y fallas.';
+ const dTxt=c.D==null?'—':fmt(c.D*100,2);
+ $('#kpis').innerHTML=`
+ <div class="card kpi" style="--c:#1d4e89"><div class="lbl">TPEF · MTBF</div><div class="val">${fmt(c.TPEF,1)}<small>h</small></div><div class="hint">${c.TPEF?'≈ '+fmt(c.TPEF/24,1)+' días de operación entre una falla y otra':'Sin fallas registradas'}</div></div>
+ <div class="card kpi" style="--c:#e8590c"><div class="lbl">TPPR · MTTR</div><div class="val">${fmt(c.TPPR,2)}<small>h</small></div><div class="hint">${c.TPPR?'≈ '+fmt(c.TPPR*60,0)+' minutos en promedio para reparar':'—'}</div></div>
+ <div class="card kpi" style="--c:#1f8a4c"><div class="lbl">Disponibilidad</div><div class="val">${dTxt}<small>%</small></div><div class="hint">porcentaje del tiempo en que el equipo estuvo listo para operar</div></div>
+ <div class="card kpi" style="--c:#7c3aed"><div class="lbl">Fallas en el período</div><div class="val">${c.N}<small>avisos</small></div><div class="hint">${fmt(c.sumTTR,1)} h de parada por reparación</div></div>`;
+ $('#resumen').innerHTML=`<div class="mini"><span>Horas de operación</span><b>${fmt(c.sumOp,1)} h</b></div><div class="mini"><span>Horas de reparación</span><b>${fmt(c.sumTTR,1)} h</b></div><div class="mini"><span>Tasa de fallas (λ)</span><b>${c.lambda?fmt(c.lambda*1000,3)+' fallas / 1.000 h':'—'}</b></div><div class="mini"><span>Tasa de reparación (μ)</span><b>${c.mu?fmt(c.mu,3)+' reparaciones / h':'—'}</b></div><div class="mini"><span>Pieza más crítica</span><b>${c.crit?esc(PARTS[c.crit].n):'—'}</b></div><div class="mini"><span>Meses registrados</span><b>${c.ops.length}</b></div>`;
+ barChart($('#chMes'),c.byMonth.map(b=>mLbl(b.m)),c.byMonth.map(b=>b.n),{color:'#1d4e89'});
+ lineChart($('#chDisp'),c.byMonth.map(b=>mLbl(b.m)),c.byMonth.map(b=>b.D));
+ hbarChart($('#chPareto'),PORD.filter(p=>c.byPart[p].n).sort((a,b)=>c.byPart[b].n-c.byPart[a].n).map(p=>({l:PARTS[p].n,v:c.byPart[p].n})));
+ const mh=$('#miniHeat'),hd=heatDrawing();if(!hd){mh.innerHTML='<div class="empty">Este equipo no tiene un plano interactivo. Puedes subir sus fotos, planos escaneados o archivos DXF en la pestaña Planos.</div>';$('#miniLeg').innerHTML=''}else{mh.innerHTML=svgOf(hd,{heat:true});const sv=mh.querySelector('svg');sv.removeAttribute('width');sv.removeAttribute('height');sv.setAttribute('viewBox','30 40 940 480');sv.style.width='100%';sv.style.height='auto';
+ $('#miniLeg').innerHTML=[0,1,2,3].map(n=>`<span><i style="background:${heatColor(n)}"></i>${n===3?'3+':n}</span>`).join('')+'<span>fallas</span>'}
+ const ult=[...c.fallas].reverse().slice(0,4);
+ $('#ultimas').innerHTML=ult.length?ult.map(f=>`<div class="it"><span class="dot"></span><div><b>${esc(PARTS[f.parte]?.n||f.parte)}</b> · ${esc(f.modo)}<br><span class="note">${fD(f.inicio)} · ${fmt(f.ttr,1)} h de reparación · aviso ${esc(f.id)}</span></div></div>`).join(''):'<div class="empty">Sin fallas registradas</div>';
+}
+$('#goHeat').onclick=e=>{e.preventDefault();goHeat()};$('#miniHeat').onclick=goHeat;
+function goHeat(){const h=heatId();if(h){V.view=h;V.heat=true;$('#heatChk').checked=true}V.vb=null;go('planos')}
+
+/* ====================== cálculos ====================== */
+function renderCalc(){
+ const c=calc();
+ const n=c.N,TPEF=c.TPEF,TPPR=c.TPPR;
+ $('#calcGrid').innerHTML=`
+ <div class="card"><h3>1. Datos de partida</h3>
+  <div class="mini"><span>Número de fallas (N)</span><b>${n}</b></div>
+  <div class="mini"><span>Tiempo total de operación (Σ TO)</span><b>${fmt(c.sumOp,1)} h</b></div>
+  <div class="mini"><span>Tiempo total de reparación (Σ TTR)</span><b>${fmt(c.sumTTR,2)} h</b></div>
+  <div class="plain"><b>En palabras sencillas:</b> contamos cuántas veces se dañó el equipo, cuántas horas trabajó en total y cuántas horas estuvo detenida mientras la reparaban.</div></div>
+ <div class="card"><h3>2. Tiempo Promedio Entre Fallas (TPEF · MTBF)</h3>
+  <div class="formula">TPEF = Σ TO ÷ N = ${fmt(c.sumOp,1)} ÷ ${n} = <span class="r">${fmt(TPEF,2)} h</span></div>
+  <div class="plain"><b>En palabras sencillas:</b> ${TPEF?`en promedio, el equipo trabaja <b>${fmt(TPEF,0)} horas</b> (unos ${fmt(TPEF/24,0)} días) antes de volver a fallar. Mientras más alto, mejor.`:'no se puede calcular sin fallas registradas.'}</div></div>
+ <div class="card"><h3>3. Tiempo Promedio Para Reparar (TPPR · MTTR)</h3>
+  <div class="formula">TPPR = Σ TTR ÷ N = ${fmt(c.sumTTR,2)} ÷ ${n} = <span class="r">${fmt(TPPR,2)} h</span></div>
+  <div class="plain"><b>En palabras sencillas:</b> ${TPPR?`cada vez que el equipo falla, el equipo de mantenimiento tarda en promedio <b>${fmt(TPPR,1)} horas</b> en dejarlo funcionando otra vez. Mientras más bajo, mejor.`:'no se puede calcular sin fallas registradas.'}</div></div>
+ <div class="card"><h3>4. Disponibilidad (D)</h3>
+  <div class="formula">D = TPEF ÷ (TPEF + TPPR) = ${fmt(TPEF,2)} ÷ (${fmt(TPEF,2)} + ${fmt(TPPR,2)}) = <span class="r">${c.D==null?'—':fmt(c.D*100,2)+' %'}</span></div>
+  <div class="plain"><b>En palabras sencillas:</b> ${c.D!=null?`de cada 100 horas, el equipo estuvo disponible para trabajar <b>${fmt(c.D*100,2)} horas</b>. Es lo mismo que calcular Σ TO ÷ (Σ TO + Σ TTR).`:'faltan datos.'}</div></div>
+ <div class="card"><h3>5. Tasas de falla y de reparación</h3>
+  <div class="formula">λ = 1 ÷ TPEF = <span class="r">${c.lambda?fmt(c.lambda,6):'—'}</span> fallas/h</div>
+  <div class="formula">μ = 1 ÷ TPPR = <span class="r">${c.mu?fmt(c.mu,4):'—'}</span> reparaciones/h</div>
+  <div class="plain"><b>En palabras sencillas:</b> λ dice qué tan seguido falla el equipo (${c.lambda?'≈ '+fmt(c.lambda*1000,2)+' fallas por cada 1.000 horas':'—'}); μ dice qué tan rápido se repara.</div></div>
+ <div class="card"><h3>6. Supuesto del modelo</h3>
+  <p style="font-size:14px;margin-top:0">Para la curva de confiabilidad se usa la <b>distribución exponencial</b> (tasa de fallas constante), el modelo más sencillo y común en ingeniería de confiabilidad:</p>
+  <div class="formula">R(t) = e<sup>−λ·t</sup> = e<sup>−t / TPEF</sup></div>
+  <p class="note">Con más datos reales se podría ajustar una distribución de Weibull, que representa mejor el desgaste.</p></div>`;
+ const sl=$('#tSl');const mx=TPEF?Math.max(100,Math.ceil(TPEF*2/100)*100):2000;sl.max=mx;if(+sl.value>mx)sl.value=Math.round(mx/4);
+ renderRel();
+}
+function renderRel(){const c=calc(),t=+$('#tSl').value;$('#tLbl').textContent=fmt0(t)+' horas';relChart($('#chRel'),c.TPEF,t);
+ if(!c.TPEF){$('#relTxt').innerHTML='';return}const r=Math.exp(-t/c.TPEF);
+ $('#relTxt').innerHTML=`<div class="formula">R(${fmt0(t)} h) = e<sup>−${fmt0(t)} / ${fmt(c.TPEF,1)}</sup> = <span class="r">${fmt(r*100,1)} %</span></div><div class="plain"><b>En palabras sencillas:</b> si el equipo arranca hoy, hay un <b>${fmt(r*100,1)} %</b> de probabilidad de que trabaje ${fmt0(t)} horas seguidas (≈ ${fmt(t/24,1)} días) sin fallar, y un ${fmt((1-r)*100,1)} % de que falle antes.</div><p class="note">Mueve la barra para cambiar el tiempo.</p>`}
+$('#tSl').oninput=renderRel;
+
+/* ====================== XLSX: escribir y leer ====================== */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const d=new Date(),dd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tt=(d.getHours()<<11)|(d.getMinutes()<<5);
+ for(const f of files){const nm=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(data),sz=data.length;
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,tt,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+  parts.push(new Uint8Array(lh.buffer),nm,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,tt,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint16(30,0,true);ch.setUint16(32,0,true);ch.setUint16(34,0,true);ch.setUint16(36,0,true);ch.setUint32(38,0,true);ch.setUint32(42,off,true);
+  cen.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+sz}
+ const cs=cen.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(4,0,true);e.setUint16(6,0,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);e.setUint16(20,0,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const colL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+function sheetXML(rows,widths){
+ let s=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>`;
+ rows.forEach((r,ri)=>{s+=`<row r="${ri+1}">`;r.forEach((c,ci)=>{if(c==null||c==='')return;const ref=colL(ci)+(ri+1);const o=typeof c==='object'?c:{v:c};const st=o.s?` s="${o.s}"`:'';
+  if(o.f!=null)s+=`<c r="${ref}"${st}><f>${xe(o.f)}</f>${o.v!=null&&o.v!==''&&isFinite(o.v)?`<v>${o.v}</v>`:''}</c>`;
+  else if(typeof o.v==='number'&&isFinite(o.v))s+=`<c r="${ref}"${st}><v>${o.v}</v></c>`;
+  else s+=`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`});s+='</row>'});
+ return s+'</sheetData></worksheet>'}
+function workbook(sheets){
+ const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+ const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+ const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`;
+ const wbr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+ const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0F2A47"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const files=[{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wbr},{name:'xl/styles.xml',data:sty},...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:sheetXML(s.rows,s.widths)}))];
+ return zipStore(files)}
+const AV_H=['Aviso (QMNUM)','Clase de aviso (QMART)','Equipo (EQUNR)','Ubicación técnica (TPLNR)','Texto breve (QMTXT)','Fecha inicio avería (AUSVN)','Hora inicio (AUZTV)','Fecha fin avería (AUSBS)','Hora fin (AUZTB)','Duración parada h (AUSZT)','Indicador de parada (MSAUS)','Parte objeto (OTEIL)','Componente','Daño / modo de falla (FECOD)','Causa (URCOD)','Técnico','Foto adjunta','Mes (AAAA-MM)'];
+const OP_H=['Mes (AAAA-MM)','Horas operadas (horómetro)','Horas de reparación','Disponibilidad mensual','Observación','Equipo (EQUNR)'];
+const dPart=s=>{const d=dt(s);return`${pd(d.getDate())}.${pd(d.getMonth()+1)}.${d.getFullYear()}`},tPart=s=>{const d=dt(s);return`${pd(d.getHours())}:${pd(d.getMinutes())}`};
+function avisoRow(f){return[f.id,'M2',S.equipo.tag,S.equipo.ubicacion,f.desc||f.modo,dPart(f.inicio),tPart(f.inicio),dPart(f.fin),tPart(f.fin),{v:+f.ttr.toFixed(2),s:2},'X',f.parte,PARTS[f.parte]?.n||f.parte,f.modo,f.causa,f.tecnico||'',f.foto?'Sí':'No',monthOf(f.inicio)]}
+function buildXLSX(tpl){
+ const c=calc(),fs=tpl?[]:c.fallas,ops=tpl?[]:c.ops,bm=Object.fromEntries(c.byMonth.map(b=>[b.m,b]));
+ const av=[AV_H.map(h=>({v:h,s:1})),...fs.map(avisoRow)];
+ const op=[OP_H.map(h=>({v:h,s:1})),...ops.map((o,i)=>{const r=i+2,b=bm[o.mes]||{ttr:0};return[o.mes,{v:+o.horas,s:2},{f:`SUMIF(Avisos_Averia!$R:$R,A${r},Avisos_Averia!$J:$J)`,v:+b.ttr.toFixed(2),s:2},{f:`IF(B${r}+C${r}>0,B${r}/(B${r}+C${r}),"")`,v:(+o.horas+b.ttr)>0?+o.horas/(+o.horas+b.ttr):'',s:4},o.obs||'',S.equipo.tag] })];
+ const ind=[[{v:'Indicadores de mantenimiento · Equipo '+S.equipo.tag,s:3}],[],[{v:'Indicador',s:1},{v:'Valor',s:1},{v:'Unidad',s:1},{v:'Fórmula',s:1}],
+  ['Número de fallas (N)',{f:'COUNTA(Avisos_Averia!A:A)-1',v:c.N},'fallas','Cantidad de avisos de avería (clase M2)'],
+  ['Tiempo total de operación (Σ TO)',{f:'SUM(Operacion!B:B)',v:+c.sumOp.toFixed(2),s:2},'h','Suma de horas operadas'],
+  ['Tiempo total de reparación (Σ TTR)',{f:'SUM(Avisos_Averia!J:J)',v:+c.sumTTR.toFixed(2),s:2},'h','Suma de duraciones de parada'],
+  ['TPEF · MTBF',{f:'IF(B4>0,B5/B4,"")',v:c.TPEF!=null?+c.TPEF.toFixed(4):'',s:2},'h','TPEF = Σ TO / N'],
+  ['TPPR · MTTR',{f:'IF(B4>0,B6/B4,"")',v:c.TPPR!=null?+c.TPPR.toFixed(4):'',s:2},'h','TPPR = Σ TTR / N'],
+  ['Disponibilidad (D)',{f:'IF(B5+B6>0,B5/(B5+B6),"")',v:c.D!=null?+c.D.toFixed(6):'',s:4},'%','D = TPEF / (TPEF + TPPR)'],
+  ['Tasa de fallas (λ)',{f:'IF(B5>0,B4/B5,"")',v:c.lambda!=null?+c.lambda.toFixed(8):''},'fallas/h','λ = 1 / TPEF'],
+  [],['Generado por el Módulo de Interfaz Gráfica CMMS el '+fDT(nowLocal())+'. Datos simulados con fines académicos.']];
+ const res=[['Equipo (EQUNR)','Descripción','Tipo','Fallas (N)','Σ TO (h)','Σ TTR (h)','TPEF (h)','TPPR (h)','Disponibilidad','Pieza con más fallas'].map(h=>({v:h,s:1})),...DB.equipos.map(E=>{const k=calc(E),P=cat(E);return[E.equipo.tag,E.equipo.nombre,TIPOS[E.tipo]||'',k.N,{v:+k.sumOp.toFixed(2),s:2},{v:+k.sumTTR.toFixed(2),s:2},k.TPEF!=null?{v:+k.TPEF.toFixed(2),s:2}:'',k.TPPR!=null?{v:+k.TPPR.toFixed(2),s:2}:'',k.D!=null?{v:+k.D.toFixed(6),s:4}:'',k.crit?P[k.crit].n:'']})];
+ return workbook([{name:'Avisos_Averia',rows:av,widths:[13,11,10,18,48,14,10,14,10,12,10,11,30,26,26,14,10,12]},{name:'Operacion',rows:op,widths:[14,16,16,16,40]},{name:'Indicadores',rows:ind,widths:[34,14,10,34]},{name:'Resumen_equipos',rows:res,widths:[14,44,20,10,12,12,12,12,14,30]}])}
+async function unzip(buf){const dv=new DataView(buf);let e=buf.byteLength-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('El archivo no es un .xlsx válido.');
+ const n=dv.getUint16(e+10,true),cd=dv.getUint32(e+16,true),dec=new TextDecoder(),files={};let p=cd;
+ for(let i=0;i<n;i++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);const name=dec.decode(new Uint8Array(buf,p+46,nl));const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);files[name]={m,data:new Uint8Array(buf,st,cs)};p+=46+nl+xl+cl}
+ return async name=>{const f=files[name]||files[name.replace(/^\//,'')];if(!f)return null;if(f.m===0)return dec.decode(f.data);if(f.m===8){if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no puede leer .xlsx comprimidos; guarda como CSV.');const ds=new DecompressionStream('deflate-raw');return dec.decode(await new Response(new Blob([f.data]).stream().pipeThrough(ds)).arrayBuffer())}throw new Error('Formato de compresión no soportado')}}
+async function readXLSX(buf){const get=await unzip(buf),X=s=>new DOMParser().parseFromString(s,'application/xml'),tags=(d,t)=>[...d.getElementsByTagNameNS('*',t)];
+ const wb=X(await get('xl/workbook.xml')),rl=X(await get('xl/_rels/workbook.xml.rels'));const rm={};tags(rl,'Relationship').forEach(r=>rm[r.getAttribute('Id')]=r.getAttribute('Target'));
+ const ssx=await get('xl/sharedStrings.xml');const ss=ssx?tags(X(ssx),'si').map(si=>tags(si,'t').map(t=>t.textContent).join('')):[];
+ const out={};for(const sh of tags(wb,'sheet')){const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let tg=rm[rid]||'';tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg;const sx=await get(tg);if(!sx)continue;const rows=[];
+  tags(X(sx),'row').forEach(r=>{const ri=+r.getAttribute('r')-1;const row=rows[ri]=[];tags(r,'c').forEach(c=>{const ref=c.getAttribute('r')||'';const col=ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1;const t=c.getAttribute('t');const v=tags(c,'v')[0]?.textContent;let val;if(t==='s')val=ss[+v];else if(t==='inlineStr')val=tags(c,'t').map(x=>x.textContent).join('');else if(t==='str'||t==='e')val=v??'';else if(t==='b')val=v==='1';else val=v!=null&&v!==''?parseFloat(v):'';row[col]=val})});
+  out[sh.getAttribute('name')]=Array.from(rows,r=>r||[])}
+ return out}
+function csvParse(txt){txt=txt.replace(/^﻿/,'');const first=txt.split(/\r?\n/)[0]||'';const sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+ if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(c=>String(c).trim()!==''))}
+const toNum=v=>typeof v==='number'?v:parseFloat(String(v??'').trim().replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));
+function xDate(v){if(typeof v==='number'&&isFinite(v)){const d=new Date(Math.round((v-25569)*864e5));return`${d.getUTCFullYear()}-${pd(d.getUTCMonth()+1)}-${pd(d.getUTCDate())}`}const s=String(v||'').trim();let m;if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return`${m[1]}-${pd(m[2])}-${pd(m[3])}`;if((m=s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/)))return`${m[3]}-${pd(m[2])}-${pd(m[1])}`;return null}
+function xTime(v){if(typeof v==='number'&&isFinite(v)){const mins=Math.round((v%1)*1440);return`${pd(Math.floor(mins/60)%24)}:${pd(mins%60)}`}const m=String(v||'').trim().match(/^(\d{1,2}):(\d{2})/);return m?`${pd(m[1])}:${m[2]}`:'00:00'}
+function xMonth(v){if(typeof v==='number'&&isFinite(v)){const d=xDate(v);return d?d.slice(0,7):null}const s=String(v||'').trim();let m;if((m=s.match(/^(\d{4})[-/](\d{1,2})$/)))return`${m[1]}-${pd(m[2])}`;if((m=s.match(/^(\d{1,2})[-/](\d{4})$/)))return`${m[2]}-${pd(m[1])}`;const d=xDate(s);return d?d.slice(0,7):null}
+function parseTables(tables){
+ const fallas=[],ops=[];const errs=[];
+ for(const rows of tables){if(!rows.length)continue;const h=rows[0].map(x=>String(x??''));const ix=re=>h.findIndex(x=>re.test(x));
+  if(ix(/QMNUM/i)>=0){const c={id:ix(/QMNUM/i),d1:ix(/AUSVN/i),t1:ix(/AUZTV/i),d2:ix(/AUSBS/i),t2:ix(/AUZTB/i),pt:ix(/OTEIL/i),comp:ix(/^Componente/i),modo:ix(/FECOD/i),causa:ix(/URCOD/i),txt:ix(/QMTXT/i),tec:ix(/T[eé]cnico/i),eq:ix(/EQUNR/i)};
+   rows.slice(1).forEach((r,k)=>{if(!r.some(v=>String(v??'').trim()))return;const d1=xDate(r[c.d1]),d2=xDate(r[c.d2]);if(!d1||!d2){errs.push(`Fila ${k+2}: fecha inválida`);return}
+    const pt=String(r[c.pt]??'').trim().toUpperCase(),comp=String(r[c.comp]??'').trim().toLowerCase();
+    const ini=`${d1}T${xTime(r[c.t1])}`,fin=`${d2}T${xTime(r[c.t2])}`;if(!(hrs(ini,fin)>=0)){errs.push(`Fila ${k+2}: el fin es anterior al inicio`);return}
+    fallas.push({id:String(r[c.id]??'').trim()||null,clase:'M2',inicio:ini,fin,parte:pt,modo:String(r[c.modo]??'').trim()||'Otro',causa:String(r[c.causa]??'').trim()||'Otra',desc:String(r[c.txt]??'').trim(),tecnico:c.tec>=0?String(r[c.tec]??'').trim():'',foto:null,_comp:comp,_eq:c.eq>=0?String(r[c.eq]??'').trim():''})})}
+  else if(ix(/Horas operadas/i)>=0){const cm=ix(/^Mes/i),chh=ix(/Horas operadas/i),co=ix(/Observ/i),ce=ix(/EQUNR/i);rows.slice(1).forEach((r,k)=>{const m=xMonth(r[cm]),hh=toNum(r[chh]);if(!m||!(hh>=0)){if(r.some(v=>String(v??'').trim()))errs.push(`Operación fila ${k+2}: dato inválido`);return}ops.push({mes:m,horas:hh,obs:co>=0?String(r[co]??'').trim():'',_eq:ce>=0?String(r[ce]??'').trim():''})})}
+ }
+ return{fallas,ops,errs}}
+async function importFile(f){
+ try{const ext=f.name.split('.').pop().toLowerCase();let res;
+  if(ext==='json'){const j=JSON.parse(await f.text());const d=j.data||j;
+   if(d.equipos){const nf=d.equipos.reduce((a,e)=>a+(e.fallas||[]).length,0);if(await ask('Restaurar respaldo',`El respaldo contiene <b>${d.equipos.length}</b> equipo(s) con <b>${nf}</b> avisos en total. Se reemplazarán todos los datos actuales de este navegador.`,'Restaurar')){const old=DB;DB=d;DB.equipos=DB.equipos.map(norm);if(DB.grupo==null)DB.grupo=GRUPO_DEF;activate(Math.min(DB.activo||0,DB.equipos.length-1));if(!save()){DB=old;activate(0);return}toast('Respaldo restaurado','ok');afterSwitch()}return}
+   if(!d.fallas||!d.operacion)throw new Error('El respaldo no tiene el formato esperado.');
+   if(await ask('Restaurar respaldo',`El respaldo (de un solo equipo) contiene <b>${d.fallas.length}</b> avisos y <b>${d.operacion.length}</b> meses de operación. Reemplazará los datos del equipo activo ${esc(S.equipo.tag)}.`,'Restaurar')){S.fallas=d.fallas;S.operacion=d.operacion;S.imagenes=d.imagenes||S.imagenes;save();toast('Respaldo restaurado','ok');renderAll()}return}
+  if(ext==='xlsx'){const book=await readXLSX(await f.arrayBuffer());res=parseTables(Object.values(book))}
+  else{res=parseTables([csvParse(await f.text())])}
+  const tgt0=x=>DB.equipos.find(e=>x._eq&&e.equipo.tag===x._eq)||S;
+  if(!res.fallas.length&&!res.ops.length)throw new Error('No se encontraron columnas reconocibles (QMNUM, AUSVN… u Horas operadas).');
+  const b=modal(`<div class="mh"><h3>Importar “${esc(f.name)}”</h3></div><div class="mini"><span>Avisos de avería encontrados</span><b>${res.fallas.length}</b></div><div class="mini"><span>Equipo(s) de destino</span><b>${[...new Set([...res.fallas,...res.ops].map(x=>tgt0(x).equipo.tag))].map(esc).join(', ')||esc(S.equipo.tag)}</b></div><div class="mini"><span>Meses de operación encontrados</span><b>${res.ops.length}</b></div>${res.errs.length?`<p class="note" style="color:var(--bad)">Filas omitidas: ${res.errs.slice(0,5).map(esc).join('; ')}${res.errs.length>5?'…':''}</p>`:''}<p style="font-size:14px"><b>Agregar</b> combina con los datos actuales (si un aviso o mes ya existe, se actualiza). <b>Reemplazar</b> borra lo anterior de esas tablas.</p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-close>Cancelar</button><button class="btn" id="iRep">Reemplazar</button><button class="btn pri" id="iAdd">Agregar</button></div>`,'sm');
+  const tgt=x=>DB.equipos.find(e=>x._eq&&e.equipo.tag===x._eq)||S;
+  const apply=rep=>{const old=JSON.stringify(DB.equipos.map(e=>({f:e.fallas,o:e.operacion})));
+   if(rep){new Set(res.fallas.map(tgt)).forEach(E=>E.fallas=[]);new Set(res.ops.map(tgt)).forEach(E=>E.operacion=[])}
+   res.fallas.forEach(x=>{const E=tgt(x),P=cat(E),O=ordOf(P);let pt=x.parte;if(!P[pt]){const nm=x._comp;pt=O.find(p=>P[p].n.toLowerCase()===nm)||O.find(p=>nm&&P[p].n.toLowerCase().includes(nm.split(' ')[0]))||O[0]}x.parte=pt;delete x._comp;delete x._eq;
+    const prev=x.id&&E.fallas.find(y=>y.id===x.id);if(prev){x.foto=prev.foto;Object.assign(prev,x)}else{x.id=x.id||nextId();E.fallas.push(x)}});
+   res.ops.forEach(x=>{const E=tgt(x);delete x._eq;const i=E.operacion.findIndex(o=>o.mes===x.mes);if(i>=0)E.operacion[i]=x;else E.operacion.push(x);E.operacion.sort((a,b)=>a.mes.localeCompare(b.mes))});
+   if(!save()){const o=JSON.parse(old);DB.equipos.forEach((e,i)=>{e.fallas=o[i].f;e.operacion=o[i].o});return}closeModal();toast('Datos importados. Los cálculos se actualizaron.','ok');renderAll()};
+  b.querySelector('#iAdd').onclick=()=>apply(false);b.querySelector('#iRep').onclick=()=>apply(true);
+ }catch(err){toast('No se pudo importar: '+err.message,'bad')}}
+$('#impIn').onchange=e=>{const f=e.target.files[0];if(f)importFile(f);e.target.value=''};
+const stamp=()=>{const d=new Date();return`${d.getFullYear()}${pd(d.getMonth()+1)}${pd(d.getDate())}`};
+$('#xExcel').onclick=()=>{download(buildXLSX(false),`Mantenimiento_${S.equipo.tag}_${stamp()}.xlsx`);toast('Libro de Excel exportado','ok')};
+$('#xTpl').onclick=()=>download(buildXLSX(true),`Plantilla_${S.equipo.tag}.xlsx`);
+$('#xCsv').onclick=()=>{const c=calc();const q=v=>{const s=typeof v==='object'&&v?v.v:v;const t=typeof s==='number'?String(s).replace('.',','):String(s??'');return/[;"\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+ const txt='﻿'+[AV_H,...c.fallas.map(avisoRow)].map(r=>r.map(q).join(';')).join('\r\n');download(new Blob([txt],{type:'text/csv;charset=utf-8'}),`Avisos_${S.equipo.tag}_${stamp()}.csv`)};
+$('#xJson').onclick=()=>download(new Blob([JSON.stringify({app:'Modulo CMMS',version:2,exportado:new Date().toISOString(),data:DB})],{type:'application/json'}),`Respaldo_CMMS_${stamp()}.json`);
+$('#mapTab').innerHTML='<thead><tr><th>Dato del módulo</th><th>Campo SAP PM</th><th>Tabla</th><th>Significado</th></tr></thead><tbody>'+[
+ ['N.° de aviso','QMNUM','QMEL','Número del aviso de mantenimiento'],['Clase de aviso','QMART','QMEL','M2 = aviso de avería'],['Equipo','EQUNR','QMIH','Número del equipo (P-101)'],['Ubicación técnica','TPLNR','ILOA','Lugar de la planta donde está instalado'],['Texto breve','QMTXT','QMEL','Descripción corta de la falla'],
+ ['Inicio de la avería','AUSVN / AUZTV','QMIH','Fecha / hora de inicio de la avería'],['Fin de la avería','AUSBS / AUZTB','QMIH','Fecha / hora de fin de la avería'],['Duración de la parada','AUSZT','QMIH','Horas que el equipo estuvo detenido'],['Indicador de parada','MSAUS','QMIH','Marca que indica que el equipo se detuvo'],
+ ['Componente / daño / causa','OTEIL / FECOD / URCOD','QMFE / QMUR','Códigos de catálogo: parte objeto, daño y causa']
+].map(r=>`<tr><td data-l="Dato">${r[0]}</td><td data-l="Campo SAP"><b>${r[1]}</b></td><td data-l="Tabla">${r[2]}</td><td data-l="Significado">${r[3]}</td></tr>`).join('')+'</tbody>';
+
+/* ====================== reporte imprimible ====================== */
+const REP_CSS=`#reporte{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:10.5pt}#reporte h1{font-size:16pt;margin:0 0 2pt}#reporte h2{font-size:12pt;margin:14pt 0 6pt;border-bottom:1.5pt solid #1d4e89;padding-bottom:2pt;color:#0f2a47;break-after:avoid}#reporte table{width:100%;border-collapse:collapse;font-size:9pt;margin:4pt 0}#reporte th,#reporte td{border:.6pt solid #9aa7b6;padding:3pt 5pt;text-align:left;vertical-align:top}#reporte th{background:#e9eef4}#reporte .rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2pt solid #0f2a47;padding-bottom:6pt;margin-bottom:8pt}#reporte .rchart svg,#reporte .rplano svg{width:100%;height:auto}#reporte .avoid{break-inside:avoid}#reporte .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6pt}#reporte .fotos img{width:100%;height:auto;border:.6pt solid #9aa7b6}#reporte .firmas{display:grid;grid-template-columns:1fr 1fr;gap:40pt;margin-top:36pt}#reporte .firmas div{border-top:.8pt solid #000;padding-top:3pt;text-align:center;font-size:9pt}#reporte .warn{font-size:8.5pt;color:#555}#reporte .solo-plano{width:100%}`;
+(()=>{const st=document.createElement('style');st.textContent='@media print{body{background:#fff}body.printing > *:not(#reporte){display:none !important}body.printing #reporte{display:block}'+REP_CSS+'}';document.head.appendChild(st)})();
+function printHTML(html,landscape){if(IN_FRAME){const doc=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte ${esc(S.equipo.tag)}</title><style>@page{size:A4${landscape?' landscape':''};margin:${landscape?8:12}mm}body{max-width:820px;margin:16px auto;font-family:Arial,sans-serif}@media print{body{margin:0;max-width:none}}${REP_CSS}</style></head><body><div id="reporte">${html}</div><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;download(new Blob([doc],{type:'text/html'}),`Reporte_${S.equipo.tag}_${stamp()}.html`);toast('En esta vista no se puede imprimir directamente: abre el archivo .html descargado y se imprimirá solo.');return}$('#pgsz').textContent=landscape?'@page{size:A4 landscape;margin:8mm}':'@page{size:A4;margin:12mm}';$('#reporte').innerHTML=html;document.body.classList.add('printing');setTimeout(()=>window.print(),120)}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');$('#reporte').innerHTML=''});
+$('#btnPrint').onclick=()=>{const b=modal(`<div class="mh"><h3>Imprimir reporte de mantenimiento</h3><button class="btn sm" data-close>Cerrar</button></div><p class="note" style="margin-top:0">Elige qué incluir. En la ventana de impresión puedes escoger tu impresora o “Guardar como PDF”.</p>
+ ${[['rG','Gráficas (fallas por mes, disponibilidad, Pareto)',1],['rP','Plano con mapa de fallas',1],['rH','Historial de fallas',1],['rO','Registro de operación',1],['rF','Fotografías e imágenes',1],['rE','Comparativa de todos los equipos',1]].map(x=>`<label class="chk"><input type="checkbox" id="${x[0]}" ${x[2]?'checked':''}>${x[1]}</label>`).join('')}
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="rGo">🖨 Imprimir / Guardar PDF</button></div>`,'sm');
+ b.querySelector('#rGo').onclick=()=>{const o={g:$('#rG').checked,p:$('#rP').checked,h:$('#rH').checked,o:$('#rO').checked,f:$('#rF').checked,e:$('#rE').checked};closeModal();printHTML(reportHTML(o),false)}};
+function reportHTML(o){
+ const c=calc(),e=S.equipo;const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;width:700px';document.body.appendChild(tmp);
+ const ch=(fn,...a)=>{tmp.innerHTML='<div></div>';const d=tmp.firstChild;d.style.width='700px';fn(d,...a);return d.innerHTML};
+ const g1=ch(barChart,c.byMonth.map(b=>mLbl(b.m)),c.byMonth.map(b=>b.n),{color:'#1d4e89',h:200}),g2=ch(lineChart,c.byMonth.map(b=>mLbl(b.m)),c.byMonth.map(b=>b.D),{h:200}),g3=ch(hbarChart,PORD.filter(p=>c.byPart[p].n).sort((a,b)=>c.byPart[b].n-c.byPart[a].n).map(p=>({l:PARTS[p].n,v:c.byPart[p].n})));
+ tmp.remove();
+ const fotos=allImgs();
+ return`<div class="rh"><div><div style="font-size:9pt;color:#444">UNEFM · Maestría en Confiabilidad y Mantenimiento Industrial · U.C. Introducción a los SCGM (CMMS)</div><h1>Reporte de mantenimiento · ${esc(e.tag)}</h1><div>${esc(e.nombre)}</div></div><div style="text-align:right;font-size:9pt">Emitido: ${fDT(nowLocal())}<br>${esc(DB.grupo?'Grupo: '+DB.grupo:'Grupo: ________')}<br>Período: ${c.desde?mLong(c.desde)+' a '+mLong(c.hasta):'—'}</div></div>
+ <p class="warn">Reporte generado por el Módulo de Interfaz Gráfica CMMS. Los datos son simulados con fines académicos.</p>
+ <h2>1. Datos del equipo</h2><table><tr><th>Equipo</th><td>${esc(e.tag)}</td><th>Ubicación técnica</th><td>${esc(e.ubicacion)}</td></tr><tr><th>Servicio</th><td>${esc(e.fluido)}</td><th>Planta</th><td>${esc(e.planta)}</td></tr><tr><th>Potencia</th><td>${esc(e.potencia)}</td><th>Velocidad</th><td>${esc(e.velocidad)}</td></tr><tr><th>Caudal</th><td>${esc(e.caudal)}</td><th>Altura</th><td>${esc(e.altura)}</td></tr><tr><th>Modelo</th><td>${esc(e.modelo)}</td><th>Criticidad</th><td>${esc(e.criticidad)}</td></tr></table>
+ <h2>2. Indicadores de confiabilidad y mantenibilidad</h2><table><tr><th>Indicador</th><th>Fórmula</th><th>Cálculo</th><th>Resultado</th></tr>
+ <tr><td>Número de fallas (N)</td><td>Conteo de avisos M2</td><td>—</td><td><b>${c.N}</b></td></tr>
+ <tr><td>Tiempo total de operación</td><td>Σ TO</td><td>Suma de ${c.ops.length} meses</td><td><b>${fmt(c.sumOp,1)} h</b></td></tr>
+ <tr><td>Tiempo total de reparación</td><td>Σ TTR</td><td>Suma de ${c.N} reparaciones</td><td><b>${fmt(c.sumTTR,2)} h</b></td></tr>
+ <tr><td>TPEF (MTBF)</td><td>Σ TO ÷ N</td><td>${fmt(c.sumOp,1)} ÷ ${c.N}</td><td><b>${fmt(c.TPEF,2)} h</b></td></tr>
+ <tr><td>TPPR (MTTR)</td><td>Σ TTR ÷ N</td><td>${fmt(c.sumTTR,2)} ÷ ${c.N}</td><td><b>${fmt(c.TPPR,2)} h</b></td></tr>
+ <tr><td>Disponibilidad (D)</td><td>TPEF ÷ (TPEF + TPPR)</td><td>${fmt(c.TPEF,2)} ÷ (${fmt(c.TPEF,2)} + ${fmt(c.TPPR,2)})</td><td><b>${c.D==null?'—':fmt(c.D*100,2)+' %'}</b></td></tr>
+ <tr><td>Tasa de fallas (λ)</td><td>1 ÷ TPEF</td><td>—</td><td><b>${c.lambda?fmt(c.lambda,6)+' fallas/h':'—'}</b></td></tr></table>
+ ${o.g?`<h2>3. Gráficas</h2><div class="avoid"><b>Fallas por mes</b><div class="rchart">${g1}</div></div><div class="avoid"><b>Disponibilidad mensual</b><div class="rchart">${g2}</div></div><div class="avoid"><b>Fallas por componente</b><div class="rchart">${g3}</div></div>`:''}
+ ${o.p&&heatDrawing()?`<h2>4. Plano con mapa de fallas</h2><div class="rplano avoid">${svgOf(heatDrawing(),{heat:true})}</div><p class="warn">Colores: amarillo = 1 falla, naranja = 2 fallas, rojo = 3 o más fallas en el período.</p>`:''}
+ ${o.h?`<h2>5. Historial de fallas</h2><table><tr><th>Aviso</th><th>Inicio</th><th>Fin</th><th>TTR (h)</th><th>Componente</th><th>Modo de falla</th><th>Causa</th></tr>${c.fallas.map(f=>`<tr><td>${esc(f.id)}</td><td>${fDT(f.inicio)}</td><td>${fDT(f.fin)}</td><td>${fmt(f.ttr,2)}</td><td>${esc(PARTS[f.parte]?.n||f.parte)}</td><td>${esc(f.modo)}</td><td>${esc(f.causa)}</td></tr>`).join('')}</table>`:''}
+ ${o.o?`<h2>6. Registro de operación</h2><table><tr><th>Mes</th><th>Horas operadas</th><th>Fallas</th><th>Reparación (h)</th><th>Disponibilidad</th><th>Observación</th></tr>${c.byMonth.filter(b=>b.op!=null).map(b=>`<tr><td>${mLong(b.m)}</td><td>${fmt(b.op,1)}</td><td>${b.n}</td><td>${fmt(b.ttr,1)}</td><td>${b.D==null?'—':fmt(b.D*100,2)+' %'}</td><td>${esc(S.operacion.find(x=>x.mes===b.m)?.obs||'')}</td></tr>`).join('')}</table>`:''}
+ ${o.f&&fotos.length?`<h2>7. Evidencias fotográficas</h2><div class="fotos">${fotos.map(i=>`<div class="avoid"><img src="${i.data}" alt=""><div style="font-size:8pt">${esc(i.titulo)}</div></div>`).join('')}</div>`:''}
+ ${o.e&&DB.equipos.length>1?`<h2>8. Comparativa de todos los equipos</h2><table><tr><th>Equipo</th><th>Descripción</th><th>Fallas</th><th>TPEF (h)</th><th>TPPR (h)</th><th>Disponibilidad</th></tr>${DB.equipos.map(E=>{const k=calc(E);return`<tr><td>${esc(E.equipo.tag)}</td><td>${esc(E.equipo.nombre)}</td><td>${k.N}</td><td>${fmt(k.TPEF,2)}</td><td>${fmt(k.TPPR,2)}</td><td>${k.D==null?'—':fmt(k.D*100,2)+' %'}</td></tr>`}).join('')}</table>`:''}
+ <div class="firmas"><div>Elaborado por</div><div>Revisado por</div></div>`}
+
+/* ====================== acerca ====================== */
+const EQF=[['tag','Código del equipo'],['nombre','Descripción'],['ubicacion','Ubicación técnica'],['planta','Planta'],['fluido','Fluido / servicio'],['potencia','Potencia del motor'],['velocidad','Velocidad'],['caudal','Caudal nominal'],['altura','Altura o presión'],['modelo','Modelo'],['criticidad','Criticidad']];
+function renderAcerca(){$('#eqForm').innerHTML=`<label class="f full">Grupo / integrantes (aparece en los planos y reportes de todos los equipos)<input id="eqGrupo" value="${esc(DB.grupo||'')}"></label><div class="full note" style="margin-top:-4px">Datos del equipo activo: <b>${esc(S.equipo.tag)}</b> (${esc(TIPOS[S.tipo]||'')})</div>`+EQF.map(([k,l])=>`<label class="f ${k==='nombre'?'full':''}">${l}<input data-eq="${k}" value="${esc(S.equipo[k]||'')}"></label>`).join('');
+ $('#reqTab').innerHTML='<thead><tr><th>Lo que pide la asignación</th><th>Dónde está en el módulo</th></tr></thead><tbody>'+[
+ ['Módulo de interfaz gráfica de un sistema de mantenimiento','Toda la aplicación: pestañas, botones, formularios y gráficas'],
+ ['Envío/recibo de datos para visualizar dibujos CAD, imágenes e ilustraciones','Planos: 5 planos interactivos (bomba y ventilador), exportación DXF/PNG/SVG, visor de archivos DXF y galería de fotos'],
+ ['Cálculo del TPEF','Panel y Cálculos (fórmula paso a paso)'],['Cálculo del TPPR','Panel y Cálculos'],['Obtención de la disponibilidad','Panel, Cálculos y gráfica mensual'],
+ ['Registros históricos de operaciones y fallas','Registrar e Historial'],['Impresión de cálculos e imágenes','Botón “Imprimir reporte” e “Imprimir plano”'],
+ ['Intercambio con SAP u otro sistema','Interfaz: Excel (.xlsx/.csv) con campos de SAP PM y respaldo .json'],['Sistema electromecánico a elegir','Bomba centrífuga P-101 (elegida) y, como extra, ventilador V-201 y los equipos que agregue el usuario (pestaña Equipos)']
+ ].map(r=>`<tr><td><span class="tick">✓</span>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</tbody>'}
+$('#eqSave').onclick=()=>{const old=S.equipo.tag;$$('[data-eq]').forEach(i=>S.equipo[i.dataset.eq]=i.value.trim());if(!S.equipo.tag||DB.equipos.some(e=>e!==S&&e.equipo.tag===S.equipo.tag)){S.equipo.tag=old;toast('El código del equipo no puede estar vacío ni repetirse.','bad')}DB.grupo=$('#eqGrupo').value.trim();save();toast('Datos guardados','ok');renderAll()};
+$('#rstDemo').onclick=async()=>{if(await ask('Restaurar datos de ejemplo','Los equipos de ejemplo P-101 y V-201 volverán a sus datos simulados originales (avisos y horas). Los equipos que hayas agregado, las imágenes y el nombre del grupo se conservan.','Restaurar')){[seedBomba(),seedVent()].forEach(d=>{const E=DB.equipos.find(e=>e.id===d.id);if(E){E.fallas=d.fallas;E.operacion=d.operacion;E.equipo=Object.assign({},d.equipo)}else DB.equipos.push(d)});activate(DB.equipos.indexOf(S)>=0?DB.equipos.indexOf(S):0);save();afterSwitch();toast('Datos de ejemplo restaurados','ok')}};
+$('#rstAll').onclick=async()=>{if(await ask('Borrar los datos de este equipo',`Se borrarán los avisos, las horas de operación, las imágenes y el DXF del equipo ${esc(S.equipo.tag)} en este navegador. Los demás equipos no cambian. Esta acción no se puede deshacer; si quieres conservarlos, primero exporta un respaldo.`,'Borrar',true)){S.fallas=[];S.operacion=[];S.imagenes=[];S.dxf=null;save();renderAll();toast('Datos borrados')}};
+
+/* ====================== equipos ====================== */
+function fillEqSel(){$('#eqSel').innerHTML=DB.equipos.map((E,i)=>`<option value="${i}" ${E===S?'selected':''}>${esc(E.equipo.tag)} · ${esc(E.equipo.nombre)}</option>`).join('')}
+function afterSwitch(){PARTS=cat(S);PORD=ordOf(PARTS);V.view=null;V.sel=null;V.vb=null;V.heat=false;$('#heatChk').checked=false;fillParts($('#fPart'));fillParts($('#hPart'),true);resetForm();renderAll()}
+function switchEq(i){activate(i);save(true);afterSwitch();toast('Equipo activo: '+S.equipo.tag)}
+$('#eqSel').onchange=e=>switchEq(+e.target.value);
+function renderEquipos(){
+ const rows=DB.equipos.map((E,i)=>({E,i,k:calc(E),P:cat(E)}));
+ $('#eqTab').innerHTML='<thead><tr><th>Equipo</th><th>Descripción</th><th>Tipo</th><th>Fallas</th><th>TPEF (h)</th><th>TPPR (h)</th><th>Disponibilidad</th><th>Pieza con más fallas</th><th></th></tr></thead><tbody>'+rows.map(({E,i,k,P})=>`<tr${E===S?' style="background:#fff7f1"':''}><td data-l="Equipo"><b>${esc(E.equipo.tag)}</b>${E===S?' <span class="pill o">activo</span>':''}</td><td data-l="Descripción">${esc(E.equipo.nombre)}</td><td data-l="Tipo">${esc(TIPOS[E.tipo]||'')}</td><td class="n" data-l="Fallas">${k.N}</td><td class="n" data-l="TPEF (h)">${fmt(k.TPEF,1)}</td><td class="n" data-l="TPPR (h)">${fmt(k.TPPR,2)}</td><td class="n" data-l="Disponibilidad">${k.D==null?'—':fmt(k.D*100,2)+' %'}</td><td data-l="Pieza crítica">${k.crit?esc(P[k.crit].n):'—'}</td><td data-l="Acciones"><div class="acts">${E===S?'':`<button class="btn sm blue" data-open="${i}">Abrir</button>`}<button class="btn sm danger" data-delq="${i}" ${DB.equipos.length<2?'disabled':''}>Eliminar</button></div></td></tr>`).join('')+'</tbody>';
+ const mx=Math.max(...rows.map(r=>r.k.TPEF||0),1);
+ $('#eqB1').innerHTML=rows.map(({E,k})=>`<div class="eqbar"><span class="lb">${esc(E.equipo.tag)}</span><span class="bar"><i style="width:${(k.TPEF||0)/mx*100}%"></i></span><span class="vl">${fmt(k.TPEF,0)} h</span></div>`).join('');
+ $('#eqB2').innerHTML=rows.map(({E,k})=>`<div class="eqbar"><span class="lb">${esc(E.equipo.tag)}</span><span class="bar"><i style="width:${k.D==null?0:Math.max(2,(k.D-0.95)/0.05*100)}%;background:var(--ok)"></i></span><span class="vl">${k.D==null?'—':fmt(k.D*100,2)+' %'}</span></div>`).join('')+'<p class="note" style="margin:4px 0 0">Escala de 95 % a 100 %.</p>';
+}
+$('#eqTab').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.open){switchEq(+t.dataset.open);return}
+ if(t.dataset.delq){const i=+t.dataset.delq,E=DB.equipos[i];if(DB.equipos.length<2)return;if(await ask('Eliminar equipo',`¿Eliminar el equipo <b>${esc(E.equipo.tag)}</b> con todo su historial, imágenes y DXF? Esta acción no se puede deshacer.`,'Eliminar',true)){const act=S;DB.equipos.splice(i,1);activate(Math.max(0,DB.equipos.indexOf(act)));save();afterSwitch();toast('Equipo eliminado')}}});
+$('#nTipo').onchange=()=>{$('#nPartsL').style.display=$('#nTipo').value==='generico'?'':'none'};
+$('#nSave').onclick=()=>{const tag=$('#nTag').value.trim(),tipo=$('#nTipo').value,nom=$('#nNom').value.trim();
+ if(!tag){toast('Escribe el código del equipo.','bad');return}if(DB.equipos.some(e=>e.equipo.tag.toLowerCase()===tag.toLowerCase())){toast('Ya existe un equipo con ese código.','bad');return}
+ let partes;if(tipo==='generico'){let names=$('#nParts').value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(!names.length)names=['Motor eléctrico','Componente principal','Rodamientos','Transmisión','Estructura y base'];const used=new Set();
+  partes=names.slice(0,30).map(n=>{let b=(n.normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase())||'PZ',c=b,j=2;while(used.has(c))c=b+(j++);used.add(c);return{code:c,n}})}
+ const E=norm({id:'eq'+Date.now(),tipo,partes,equipo:{tag,nombre:nom||TIPOS[tipo],ubicacion:$('#nUbi').value.trim(),planta:'',fabricante:'',modelo:'',potencia:$('#nPot').value.trim(),velocidad:'',caudal:'',altura:'',fluido:'',criticidad:''},fallas:[],operacion:[],imagenes:[],dxf:null});
+ DB.equipos.push(E);activate(DB.equipos.length-1);if(!save()){DB.equipos.pop();activate(0);return}
+ ['nTag','nNom','nParts','nUbi','nPot'].forEach(id=>$('#'+id).value='');afterSwitch();toast('Equipo '+tag+' creado. Registra sus horas de operación y sus fallas.','ok');go('registrar')};
+function renderInterfaz(){const l=planosOf();$('#dxfBtns').innerHTML=l.length?l.map((x,i)=>`<button class="btn sm" data-dxf="${x[0]}">${pd(i+1)}</button>`).join(''):'<span class="note">Este equipo no tiene planos propios</span>'}
+
+/* ====================== navegación ====================== */
+let cur='panel';
+function go(v){cur=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));try{history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo({top:0,behavior:'smooth'});renderView()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+function renderView(){if(cur==='panel')renderPanel();else if(cur==='equipos')renderEquipos();else if(cur==='interfaz')renderInterfaz();else if(cur==='planos'){renderViewer(true);renderGal()}else if(cur==='historial')renderHist();else if(cur==='calculos')renderCalc();else if(cur==='acerca')renderAcerca()}
+function renderAll(){fillEqSel();$('#hdrEq').textContent=`${S.equipo.tag} · ${S.equipo.nombre}`;$('#foot').innerHTML=`Módulo de Interfaz Gráfica CMMS · ${DB.equipos.length} equipo(s) · Prototipo académico · Datos simulados${memOnly?' · <b>Atención: este navegador no permite guardar datos; se perderán al cerrar.</b>':''}`;if(!editId)$('#fId').textContent='Aviso N.° '+nextId();renderView()}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&document.getElementById('v-'+h))go(h)});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='panel')renderPanel();if(cur==='calculos')renderRel()},200)});
+
+load();fillParts($('#fPart'));fillParts($('#hPart'),true);$('#nTipo').onchange();resetForm();
+const h=(location.hash||'').slice(1);if(['panel','equipos','planos','registrar','historial','calculos','interfaz','acerca'].includes(h))cur=h;
+go(cur);renderAll();
+</script>
+</body>
+</html>
